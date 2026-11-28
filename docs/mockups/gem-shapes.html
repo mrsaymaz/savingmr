@@ -1,0 +1,429 @@
+<title>Elemental Gem Mock-ups</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800;900&display=swap">
+<style>
+/* Layout: the game's own world. A dark dungeon-navy page, cream cards like the lesson panel, and two boards side by side to compare. */
+:root {
+  --night: #141a36; --night-2: #1d2550; --ink: #1d2550; --cream: #fbf3dc; --cream-2: #f1e5c3; --cream-3: #e2d3a8;
+  --gold: #f6c43f; --muted: #6b6a7f; --text: #3b3f5c; --on-night: #e9ecff; --on-night-muted: #aab2dd;
+  --display: "Baloo 2", "Nunito", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --body: "Nunito", system-ui, sans-serif;
+  color-scheme: dark;
+}
+html, body { min-height: 100%; }
+body {
+  margin: 0; background: var(--night); color: var(--on-night); font-family: var(--body);
+  background-image: radial-gradient(circle at 15% 0%, #2a3d74 0, transparent 50%), radial-gradient(circle at 100% 100%, #23306a 0, transparent 45%);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 22px 40px;
+}
+.wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px; }
+header { display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { align-self: flex-start; font: 900 11.5px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); background: var(--gold); padding: 6px 10px; border-radius: 8px; }
+h1 { margin: 0; font: 800 clamp(30px, 5vw, 48px)/1.02 var(--display); text-wrap: balance; color: #fff; }
+.lede { margin: 0; max-width: 62ch; font: 700 15.5px/1.5 var(--body); color: var(--on-night-muted); }
+h2 { margin: 0; font: 800 24px/1.1 var(--display); color: var(--ink); }
+h3 { margin: 0; font: 900 11.5px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--on-night-muted); }
+
+.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 18px; }
+.opt { background: var(--cream); color: var(--text); border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 0 0 5px var(--ink), inset 0 -6px 0 var(--cream-3); min-width: 0; }
+.opt-head { display: flex; align-items: center; gap: 10px; }
+.badge { width: 38px; height: 38px; flex: none; border-radius: 12px; display: grid; place-items: center; background: var(--ink); color: var(--gold); font: 800 22px/1 var(--display); }
+.tag { margin-left: auto; font: 900 10px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; padding: 6px 8px; border-radius: 99px; background: #dff3d6; color: #1f6b2c; }
+.hero { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: linear-gradient(#2b3666, #1a2149); border-radius: 18px; padding: 14px 8px 10px; }
+.hero figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.hero figcaption { font: 800 13px/1.15 var(--display); color: #fff; text-align: center; }
+.hero figcaption small { display: block; font: 700 11px/1.2 var(--body); color: var(--on-night-muted); }
+.hero .piece { width: min(100%, 104px); aspect-ratio: 1; }
+.points { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font: 700 14px/1.4 var(--body); }
+.points li { display: flex; gap: 8px; }
+.points li::before { content: ""; width: 8px; height: 8px; margin-top: 7px; flex: none; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 2px var(--ink); }
+
+/* Pieces: a 3D render, with the element's symbol engraved on top */
+.piece { position: relative; cursor: pointer; border: 0; padding: 0; background: none; display: block; }
+.piece .art { position: absolute; left: -4%; top: -4%; width: 108%; height: 108%; pointer-events: none; user-select: none; }
+.piece svg.sym { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.piece.pop .inner { animation: pop .45s cubic-bezier(.3,1.6,.5,1); }
+.piece .inner { position: absolute; inset: 0; }
+@keyframes pop { 0% { transform: scale(1); } 30% { transform: scale(.6); opacity: .3; } 100% { transform: scale(1); opacity: 1; } }
+.piece:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 12px; }
+/* Idle life, set A */
+.A.fire .inner { animation: flicker 1.6s ease-in-out infinite; }
+.A.water .inner { animation: breathe 3s ease-in-out infinite; }
+.A.leaf .inner { animation: sway 3.4s ease-in-out infinite; transform-origin: 30% 80%; }
+.A.wind svg.sym { animation: spin 6s linear infinite; }
+@keyframes flicker { 0%, 100% { filter: brightness(1); } 30% { filter: brightness(1.14) saturate(1.1); } 55% { filter: brightness(.96); } 75% { filter: brightness(1.1); } }
+@keyframes breathe { 50% { transform: scale(1.04); } }
+@keyframes sway { 50% { transform: rotate(-5deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+.B .inner { animation: none; }
+
+/* Boards */
+.compare { display: flex; flex-direction: column; gap: 14px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+.seg { display: flex; gap: 4px; background: var(--night-2); border-radius: 14px; padding: 4px; box-shadow: inset 0 0 0 2px #2c3870; }
+.seg button { border: 0; border-radius: 10px; padding: 8px 12px; cursor: pointer; background: transparent; color: var(--on-night-muted); font: 800 14px/1 var(--display); }
+.seg button[aria-pressed="true"] { background: var(--cream); color: var(--ink); }
+.seg-wrap { display: flex; flex-direction: column; gap: 6px; }
+.boards { display: flex; flex-wrap: wrap; gap: 22px; justify-content: center; }
+.board-card { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
+.board-card h3 { color: #fff; font: 800 18px/1 var(--display); letter-spacing: 0; text-transform: none; }
+.board-card h3 span { color: var(--gold); }
+.frame { padding: 6px; border-radius: 20px; background: var(--cream-2); box-shadow: inset 0 -5px 0 var(--cream-3), 0 10px 30px rgba(0,0,0,.3); max-width: 100%; }
+.board { --cell: 62px; display: grid; grid-template-columns: repeat(5, var(--cell)); grid-auto-rows: var(--cell); border-radius: 14px; background-color: #f9eed3;
+  background-image: linear-gradient(45deg, rgba(0,0,0,.035) 25%, transparent 25%, transparent 75%, rgba(0,0,0,.035) 75%), linear-gradient(45deg, rgba(0,0,0,.035) 25%, transparent 25%, transparent 75%, rgba(0,0,0,.035) 75%); }
+.board .cell { padding: 3px; box-sizing: border-box; min-width: 0; }
+.board .piece { width: 100%; height: 100%; }
+.word { width: 100%; height: 100%; box-sizing: border-box; border-radius: 14%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font: 800 calc(var(--cell) * .24)/1 var(--display); }
+.word i { font: 900 calc(var(--cell) * .13)/1 var(--body); font-style: normal; letter-spacing: .06em; color: #fff; padding: 2px 4px; border-radius: 4px; }
+.word.en { background: #fff; color: #1f3f8f; box-shadow: inset 0 -4px 0 #c9d5f2, 0 0 0 2px #c9d5f2; }
+.word.en i { background: #1f3f8f; }
+.word.tr { background: #ffe8e4; color: #c22b3b; box-shadow: inset 0 -4px 0 #f2c3bd, 0 0 0 2px #f2c3bd; }
+.word.tr i { background: #c22b3b; }
+.boards.cb .frame { filter: url(#deutan); }
+.boards.mono .frame { filter: grayscale(1) contrast(1.05); }
+.hint { margin: 0; font: 700 13.5px/1.4 var(--body); color: var(--on-night-muted); }
+.loading { font: 800 15px/1.3 var(--display); color: var(--on-night-muted); padding: 30px 0; text-align: center; }
+
+.choose { background: var(--cream); color: var(--text); border-radius: 20px; padding: 16px 18px; box-shadow: 0 0 0 5px var(--ink); display: flex; flex-direction: column; gap: 8px; font: 700 14.5px/1.5 var(--body); }
+.choose p { margin: 0; max-width: 70ch; }
+.choose b { color: var(--ink); }
+#fx { position: fixed; inset: 0; pointer-events: none; z-index: 10; width: 100%; height: 100%; }
+@media (max-width: 430px) { .board { --cell: 58px; } }
+@media (prefers-reduced-motion: reduce) { .piece .inner, .A.wind svg.sym, .piece.pop .inner { animation: none !important; } }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="deutan"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/></filter>
+</svg>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Word Rescue · gem mock-ups</span>
+    <h1>Two ways to make the four elements easy to tell apart</h1>
+    <p class="lede">Both sets are real 3D renders, made the same way the game draws its pieces. Tap any piece to see its elemental burst. Below, the two sets sit on the same board so you can compare them at phone size, at small-phone size and without colour.</p>
+  </header>
+
+  <section class="options" aria-label="The two options">
+    <article class="opt">
+      <div class="opt-head"><span class="badge">A</span><h2>Elemental crystals</h2><span class="tag">Most distinct</span></div>
+      <div class="hero" id="heroA"></div>
+      <ul class="points">
+        <li>Four different outlines: a round orb, a flame, a leaf and a square. They read at a glance even without colour.</li>
+        <li>Each one moves in its own way: the flame flickers, the orb breathes, the leaf sways, the swirl turns.</li>
+        <li>Team crests stay as shields. In the game text, “shields” becomes “gems”.</li>
+      </ul>
+    </article>
+    <article class="opt">
+      <div class="opt-head"><span class="badge">B</span><h2>Elemental shields</h2><span class="tag" style="background:#e4ecff;color:#1f3f8f">Keeps the look</span></div>
+      <div class="hero" id="heroB"></div>
+      <ul class="points">
+        <li>A round buckler, a flame-crowned shield, a leaf-shaped kite and a winged shield, each with a gold rim.</li>
+        <li>The wording, team crests and logo stay exactly as they are now.</li>
+        <li>The outlines differ mostly at the top and sides, so they still look like one family.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="compare" aria-label="Side by side on the board">
+    <h3>On the board</h3>
+    <div class="controls">
+      <div class="seg-wrap"><div class="seg" role="group" aria-label="Board size">
+        <button id="size40" data-size="40">Small phone</button><button id="size62" data-size="62" aria-pressed="true">Phone</button><button id="size88" data-size="88">Tablet</button>
+      </div></div>
+      <div class="seg-wrap"><div class="seg" role="group" aria-label="Colour view">
+        <button id="viewNormal" data-view="" aria-pressed="true">Full colour</button><button id="viewCb" data-view="cb">Red-green colour-blind</button><button id="viewMono" data-view="mono">No colour</button>
+      </div></div>
+    </div>
+    <div class="boards" id="boards"><p class="loading" id="loading">Rendering the 3D pieces…</p></div>
+    <p class="hint">“No colour” shows what the outlines alone can do. In A every element keeps its own outline. In B the symbol inside does most of the work.</p>
+  </section>
+
+  <section class="choose">
+    <p><b>Which one?</b> Reply with A or B. You can also mix them, for example “B, but with A’s round water orb”, or ask for changes to one piece.</p>
+    <p>Power tiles would follow the same choice. In A they become supercharged versions of each crystal; in B, glowing cores inside a gold rim.</p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+  const T = window.THREE;
+  const ELEMENTS = ['water', 'fire', 'leaf', 'wind'];
+  const NAMES = {
+    A: { water: ['Water', 'round orb'], fire: ['Fire', 'flame crystal'], leaf: ['Leaf', 'leaf blade'], wind: ['Wind', 'swirl cushion'] },
+    B: { water: ['Water', 'round buckler'], fire: ['Fire', 'flame crown'], leaf: ['Leaf', 'leaf kite'], wind: ['Wind', 'winged shield'] }
+  };
+  const COL = { fire: ['#ffb347', '#d1300e'], water: ['#62c6f7', '#1150a8'], leaf: ['#7fd862', '#1d7a2c'], wind: ['#ffe06a', '#c98a00'] };
+  // The game's element symbols
+  const GLYPH = {
+    fire: '<path d="M50 24C57 37 67 42 67 57C67 67 59 75 50 75C41 75 33 67 33 57C33 48 39 44 42 38C43 46 46 50 50 50C47 41 46 33 50 24Z" fill="#fff"/>',
+    water: '<path d="M50 24C58 38 67 47 67 58C67 68 59 75 50 75C41 75 33 68 33 58C33 47 42 38 50 24Z" fill="#fff"/>',
+    leaf: '<path d="M31 71C31 46 46 31 71 29C71 54 56 70 31 71Z" fill="#fff"/><path d="M35 67L60 40" stroke="#4c9a44" stroke-width="4" stroke-linecap="round"/>',
+    wind: '<g stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"><path d="M29 41H57a8 8 0 1 0-8-8"/><path d="M29 55H64a8 8 0 1 1-8 8"/><path d="M29 69H47"/></g>'
+  };
+  // Set A: engraved, smaller symbols (the outline already tells the element)
+  const SYM_A = {
+    fire: { g: GLYPH.fire, t: 'translate(50 58) scale(.62) translate(-50 -50)' },
+    water: { g: GLYPH.water, t: 'translate(50 50) scale(.66) translate(-50 -50)' },
+    leaf: { g: '<path d="M30 70L70 30" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M44 56l-9-14M56 44l-5-14M44 56l14 5M56 44l14 3" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>', t: '' },
+    wind: { g: '<path d="M50 50m-4 0a4 4 0 1 1 8 0a9 9 0 1 1-17 1a14 14 0 1 1 27-3a19 19 0 1 1-35 6" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>', t: 'translate(50 50) scale(1.1) translate(-50 -50)' }
+  };
+  const SYM_B = {
+    fire: { g: GLYPH.fire, t: 'translate(50 58) scale(.78) translate(-50 -50)' },
+    water: { g: GLYPH.water, t: 'translate(50 50) scale(.7) translate(-50 -50)' },
+    leaf: { g: GLYPH.leaf, t: 'translate(50 46) scale(.8) translate(-50 -50)' },
+    wind: { g: GLYPH.wind, t: 'translate(50 52) scale(.72) translate(-50 -50)' }
+  };
+  const symSvg = (s, soft) => {
+    const dark = s.g.replace(/fill="#fff"/g, 'fill="#000"').replace(/stroke="#fff"/g, 'stroke="#000"').replace(/stroke="#4c9a44"/g, 'stroke="#000"');
+    return `<svg class="sym" viewBox="0 0 100 100" aria-hidden="true"><g transform="${s.t}"><g transform="translate(0 2.5)" opacity=".3">${dark}</g><g opacity="${soft ? 0.72 : 1}">${s.g}</g></g></svg>`;
+  };
+
+  /* ---------- Outlines, in the 100-unit tile box ---------- */
+  const K = (x, y) => [(x - 50) / 45, -(y - 50) / 45];
+  function pathShape(d) {
+    const tok = d.match(/[MLCZ]|-?\d*\.?\d+/g), s = new T.Shape();
+    let i = 0, cmd = 'M';
+    const n = () => parseFloat(tok[i++]);
+    while (i < tok.length) {
+      if (/[MLCZ]/.test(tok[i])) { cmd = tok[i++]; if (cmd === 'Z') continue; }
+      if (cmd === 'M') { s.moveTo(...K(n(), n())); cmd = 'L'; }
+      else if (cmd === 'L') s.lineTo(...K(n(), n()));
+      else if (cmd === 'C') { const a = K(n(), n()), b = K(n(), n()), c = K(n(), n()); s.bezierCurveTo(...a, ...b, ...c); }
+    }
+    return s;
+  }
+  function circleShape(r) { const s = new T.Shape(); s.absarc(0, 0, r / 45, 0, Math.PI * 2, false); return s; }
+  function roundRectShape(x0, y0, x1, y1, r) {
+    const s = new T.Shape(), [ax, ay] = K(x0, y0), [bx, by] = K(x1, y1), rr = r / 45;
+    s.moveTo(ax + rr, ay); s.lineTo(bx - rr, ay); s.quadraticCurveTo(bx, ay, bx, ay - rr); s.lineTo(bx, by + rr); s.quadraticCurveTo(bx, by, bx - rr, by);
+    s.lineTo(ax + rr, by); s.quadraticCurveTo(ax, by, ax, by + rr); s.lineTo(ax, ay - rr); s.quadraticCurveTo(ax, ay, ax + rr, ay);
+    return s;
+  }
+  const pointsOf = (shape, n) => { const p = shape.getPoints(n || 6); if (p[0].distanceTo(p[p.length - 1]) < 1e-4) p.pop(); return p; };
+
+  const OUT = {
+    A: {
+      fire: pathShape('M50 3C57 17 70 25 77 40C84 55 82 74 72 85C64 94 56 97 50 97C44 97 36 94 28 85C18 74 16 55 23 41C27 33 33 29 36 22C38 32 41 37 46 39C44 27 45 14 50 3Z'),
+      leaf: pathShape('M10 90C8 50 34 12 90 10C92 50 66 88 10 90Z'),
+      wind: roundRectShape(11, 11, 89, 89, 20)
+    },
+    B: {
+      fire: pathShape('M14 26C20 26 22 14 28 8C30 18 36 22 40 18C42 10 46 6 50 2C54 6 58 10 60 18C64 22 70 18 72 8C78 14 80 26 86 26L86 50C86 74 70 89 50 97C30 89 14 74 14 50Z'),
+      water: circleShape(45),
+      leaf: pathShape('M50 3C70 6 87 20 87 38C87 60 68 80 50 98C32 80 13 60 13 38C13 20 30 6 50 3Z'),
+      wind: pathShape('M30 12C40 16 60 16 70 12L72 20C80 14 90 13 97 17C92 23 88 27 82 29C88 31 93 34 96 39C88 42 80 42 74 39C72 63 64 83 50 97C36 83 28 63 26 39C20 42 12 42 4 39C7 34 12 31 18 29C12 27 8 23 3 17C10 13 20 14 28 20Z')
+    }
+  };
+  const CENTER = { fire: [0, -0.12], leaf: [0, 0], wind: [0, 0], water: [0, 0] };
+
+  /* ---------- Geometry ---------- */
+  function cutGem(outline, center, depth, rimLift) {
+    const n = outline.length, pos = [];
+    const v2 = (x, y) => new T.Vector2(x, y), c = v2(center[0], center[1]);
+    const lerp2 = (a, b, t) => v2(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t);
+    const A = outline, B = [], C = [];
+    for (let i = 0; i < n; i++) { const m = lerp2(A[i], A[(i + 1) % n], 0.5); B.push(lerp2(c, m, 0.8)); C.push(lerp2(c, A[i], 0.56)); }
+    const z0 = rimLift || 0, zB = z0 + 0.2 * depth, zC = z0 + 0.3 * depth, back = -0.16 * depth;
+    const P = (p, z) => [p.x, p.y, z], tri = (a, b, d) => pos.push(...a, ...b, ...d);
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      tri(P(A[i], z0), P(A[j], z0), P(B[i], zB)); tri(P(B[i], zB), P(A[j], z0), P(B[j], zB));
+      tri(P(B[i], zB), P(B[j], zB), P(C[j], zC)); tri(P(B[i], zB), P(C[j], zC), P(C[i], zC));
+      tri(P(c, zC + 0.005), P(C[i], zC), P(C[j], zC));
+      tri(P(A[i], z0), P(A[i], back), P(A[j], z0)); tri(P(A[j], z0), P(A[i], back), P(A[j], back));
+    }
+    return finish(pos);
+  }
+  function finish(pos) {
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); return g;
+  }
+  function shade(g, a, b, mode) {
+    const ca = new T.Color(a).convertSRGBToLinear(), cb = new T.Color(b).convertSRGBToLinear(), P = g.attributes.position, out = [];
+    for (let i = 0; i < P.count; i++) {
+      const x = P.getX(i), y = P.getY(i), z = P.getZ(i);
+      let t = mode === 'flame' ? 0.15 + Math.max(0, y + 0.4) * 0.55 + (z < 0 ? 0.2 : 0) : 0.5 - (y - x * 0.5) * 0.45 + (z < 0 ? 0.25 : 0);
+      t = Math.max(0, Math.min(1, t));
+      out.push(ca.r + (cb.r - ca.r) * t, ca.g + (cb.g - ca.g) * t, ca.b + (cb.b - ca.b) * t);
+    }
+    g.setAttribute('color', new T.Float32BufferAttribute(out, 3));
+  }
+  function rim(outline, center, inner) {
+    // A raised gold rim between the outline and an inner copy of it.
+    const n = outline.length, pos = [], c = new T.Vector2(center[0], center[1]);
+    const I = outline.map(p => new T.Vector2(c.x + (p.x - c.x) * inner, c.y + (p.y - c.y) * inner));
+    const P = (p, z) => [p.x, p.y, z], tri = (a, b, d) => pos.push(...a, ...b, ...d);
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      tri(P(outline[i], 0.06), P(outline[j], 0.06), P(I[i], 0.14)); tri(P(I[i], 0.14), P(outline[j], 0.06), P(I[j], 0.14));
+      tri(P(outline[i], 0.06), P(outline[i], -0.16), P(outline[j], 0.06)); tri(P(outline[j], 0.06), P(outline[i], -0.16), P(outline[j], -0.16));
+    }
+    return { geo: finish(pos), inner: I };
+  }
+
+  /* ---------- Rendering ---------- */
+  const SIZE = 256, HALF = 1.2;
+  function render() {
+    const cv = document.createElement('canvas'); cv.width = cv.height = SIZE;
+    const r = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, preserveDrawingBuffer: true });
+    r.setPixelRatio(1); r.setSize(SIZE, SIZE, false); r.outputEncoding = T.sRGBEncoding; r.setClearColor(0, 0);
+    // Soft studio light for reflections
+    const envScene = new T.Scene(), sg = new T.SphereGeometry(10, 24, 12), SP = sg.attributes.position, cc = [];
+    for (let i = 0; i < SP.count; i++) { const h = Math.max(0, Math.min(1, (SP.getY(i) / 10 + 0.3) / 1.2)); cc.push(0.03 + 0.97 * h * h, 0.03 + 0.93 * h * h, 0.05 + 0.85 * h * h); }
+    sg.setAttribute('color', new T.Float32BufferAttribute(cc, 3));
+    envScene.add(new T.Mesh(sg, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide })));
+    const box = (x, y, z, w, h, c) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: c, side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); envScene.add(m); };
+    box(-4, 5, 5, 5, 3, 0xffffff); box(6, 2, 3, 2, 5, 0xfff0d0); box(0, -4, 6, 8, 1.2, 0x8fa8ff);
+    const pm = new T.PMREMGenerator(r), env = pm.fromScene(envScene, 0.01).texture;
+    const scene = new T.Scene(); scene.environment = env;
+    const cam = new T.OrthographicCamera(-HALF, HALF, HALF, -HALF, 0.1, 20); cam.position.set(0, 0, 6); cam.lookAt(0, 0, 0);
+    scene.add(new T.AmbientLight(0xffffff, 0.15));
+    const key = new T.DirectionalLight(0xfff4e0, 1.6); key.position.set(-2.5, 4, 2.2); scene.add(key);
+    const rimL = new T.DirectionalLight(0xbfd8ff, 0.7); rimL.position.set(3, -2, 2); scene.add(rimL);
+    const out = document.createElement('canvas'); out.width = out.height = SIZE; const o = out.getContext('2d');
+    const urls = {};
+    const snap = (name, group) => {
+      group.rotation.x = -0.32; group.rotation.y = 0.12; group.position.y = 0.04;
+      scene.add(group); r.render(scene, cam); scene.remove(group);
+      o.clearRect(0, 0, SIZE, SIZE); o.save(); o.shadowColor = 'rgba(40,20,10,.42)'; o.shadowBlur = 9; o.shadowOffsetY = 7; o.drawImage(cv, 0, 0); o.restore();
+      urls[name] = out.toDataURL('image/png');
+    };
+    const em = (c, k) => new T.Color(c).convertSRGBToLinear().multiplyScalar(k);
+    const faceted = (geo, el, opts) => new T.Mesh(geo, new T.MeshPhysicalMaterial(Object.assign({ vertexColors: true, flatShading: true, side: T.DoubleSide, metalness: 0.25, roughness: 0.2, clearcoat: 0.7, clearcoatRoughness: 0.05, envMapIntensity: 0.75, emissive: em(COL[el][0], 0.12) }, opts || {})));
+
+    // ---- Set A ----
+    { // Fire: a flame crystal that glows from inside
+      const g = cutGem(pointsOf(OUT.A.fire, 6), CENTER.fire, 1.15); shade(g, '#ffd36a', '#c8240c', 'flame');
+      const grp = new T.Group(); grp.add(faceted(g, 'fire', { emissive: em('#ff7a1a', 0.32) })); snap('A-fire', grp);
+    }
+    { // Water: a smooth glass orb with bubbles
+      const grp = new T.Group();
+      const sg2 = new T.SphereGeometry(0.97, 48, 32); sg2.scale(1, 1, 0.55);
+      const P = sg2.attributes.position, cl = [], ca = new T.Color('#7fd6ff').convertSRGBToLinear(), cb = new T.Color('#0f4fa8').convertSRGBToLinear();
+      for (let i = 0; i < P.count; i++) { const t = Math.max(0, Math.min(1, 0.45 - P.getY(i) * 0.4 + P.getX(i) * 0.15)); cl.push(ca.r + (cb.r - ca.r) * t, ca.g + (cb.g - ca.g) * t, ca.b + (cb.b - ca.b) * t); }
+      sg2.setAttribute('color', new T.Float32BufferAttribute(cl, 3));
+      grp.add(new T.Mesh(sg2, new T.MeshPhysicalMaterial({ vertexColors: true, metalness: 0.1, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.1, emissive: em('#2a8fe0', 0.12) })));
+      const ring = new T.Mesh(new T.TorusGeometry(0.62, 0.025, 8, 48), new T.MeshBasicMaterial({ color: new T.Color('#d8f4ff'), transparent: true, opacity: 0.55 })); ring.position.z = 0.5; grp.add(ring);
+      [[0.42, -0.38, 0.07], [0.58, -0.12, 0.045], [-0.5, 0.42, 0.04]].forEach(([x, y, s]) => { const b = new T.Mesh(new T.SphereGeometry(s, 12, 8), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 })); b.position.set(x, y, 0.5); grp.add(b); });
+      snap('A-water', grp);
+    }
+    { // Leaf: a jade blade with a raised midrib
+      const g = cutGem(pointsOf(OUT.A.leaf, 8), CENTER.leaf, 0.95); shade(g, '#9be37a', '#17632a');
+      const grp = new T.Group(); grp.add(faceted(g, 'leaf', { roughness: 0.38, clearcoat: 0.35, metalness: 0.1 }));
+      const rib = new T.Mesh(new T.CylinderGeometry(0.035, 0.035, 2.0, 6), new T.MeshStandardMaterial({ color: new T.Color('#d8f5b8').convertSRGBToLinear(), roughness: 0.5 }));
+      rib.rotation.z = -Math.PI / 4; rib.position.z = 0.3; grp.add(rib);
+      snap('A-leaf', grp);
+    }
+    { // Wind: a pale gold cushion cut
+      const g = cutGem(pointsOf(OUT.A.wind, 5), CENTER.wind, 1); shade(g, '#fff2a8', '#c98a00');
+      const grp = new T.Group(); grp.add(faceted(g, 'wind', { metalness: 0.35, roughness: 0.16, emissive: em('#ffe27a', 0.15) })); snap('A-wind', grp);
+    }
+
+    // ---- Set B: shields with a gold rim ----
+    const gold = new T.MeshPhysicalMaterial({ color: new T.Color('#e8b54a').convertSRGBToLinear(), metalness: 0.75, roughness: 0.28, flatShading: true, clearcoat: 0.5, envMapIntensity: 1.1, side: T.DoubleSide });
+    for (const el of ELEMENTS) {
+      const pts = pointsOf(OUT.B[el], el === 'water' ? 12 : 6), ctr = el === 'fire' ? [0, -0.1] : el === 'wind' ? [0, -0.08] : [0, 0];
+      const rm = rim(pts, ctr, 0.84);
+      const g = cutGem(rm.inner, ctr, 0.9, 0.04); shade(g, COL[el][0], COL[el][1]);
+      const grp = new T.Group(); grp.add(new T.Mesh(rm.geo, gold)); grp.add(faceted(g, el));
+      if (el === 'water') { const boss = new T.Mesh(new T.SphereGeometry(0.2, 16, 10), gold); boss.scale.z = 0.6; boss.position.z = 0.32; grp.add(boss); }
+      snap('B-' + el, grp);
+    }
+    // A grey stone for the board
+    {
+      const geo = new T.IcosahedronGeometry(0.82, 1), P = geo.attributes.position, off = new Map(); let s = 11;
+      const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+      for (let i = 0; i < P.count; i++) { const k = [P.getX(i), P.getY(i), P.getZ(i)].map(v => v.toFixed(3)).join(); if (!off.has(k)) off.set(k, 0.82 + rnd() * 0.3); const f = off.get(k); P.setXYZ(i, P.getX(i) * f * 1.06, P.getY(i) * f * 0.98, P.getZ(i) * f * 0.6); }
+      geo.computeVertexNormals();
+      const m = new T.Mesh(geo, new T.MeshStandardMaterial({ color: new T.Color('#b8b0a4').convertSRGBToLinear(), flatShading: true, roughness: 0.85 }));
+      const grp = new T.Group(); grp.add(m); m.rotation.set(0.5, 0.3, 0.1); snap('rock', grp);
+    }
+    env.dispose(); pm.dispose(); r.dispose();
+    return urls;
+  }
+
+  /* ---------- Page ---------- */
+  let URLS = {};
+  function piece(set, el, label) {
+    const sym = (set === 'A' ? SYM_A : SYM_B)[el];
+    return `<button class="piece ${set} ${el}" data-el="${el}" aria-label="${label}"><span class="inner"><img class="art" src="${URLS[set + '-' + el]}" alt="">${symSvg(sym, set === 'A')}</span></button>`;
+  }
+  function hero(set) {
+    $(`hero${set}`).innerHTML = ELEMENTS.map(el => `<figure>${piece(set, el, `${NAMES[set][el][0]}, ${NAMES[set][el][1]}`)}<figcaption>${NAMES[set][el][0]}<small>${NAMES[set][el][1]}</small></figcaption></figure>`).join('');
+  }
+  // One board layout, used for both sets
+  const LAYOUT = [
+    'w f l a f',
+    'a a EN:cat f l',
+    'l w f TR:kedi w',
+    'f R a w a',
+    'w l l R f',
+    'a f w a l'
+  ].map(r => r.split(' '));
+  const MAP = { f: 'fire', a: 'water', l: 'leaf', w: 'wind' };
+  function board(set) {
+    const cells = LAYOUT.flat().map(t => {
+      if (t === 'R') return `<div class="cell"><img class="art" src="${URLS.rock}" alt="stone" style="width:100%;height:100%;display:block"></div>`;
+      if (t.includes(':')) { const [lang, w] = t.split(':'); return `<div class="cell"><div class="word ${lang.toLowerCase()}"><i>${lang}</i>${w}</div></div>`; }
+      const el = MAP[t]; return `<div class="cell">${piece(set, el, NAMES[set][el][0])}</div>`;
+    }).join('');
+    return `<div class="board-card"><h3><span>${set}</span> · ${set === 'A' ? 'Elemental crystals' : 'Elemental shields'}</h3><div class="frame"><div class="board" id="board${set}">${cells}</div></div></div>`;
+  }
+  const $ = (id) => document.getElementById(id);
+
+  function start() {
+    try { URLS = render(); } catch (e) { $('loading').textContent = 'This browser could not draw the 3D pieces. Try another browser or device.'; return; }
+    hero('A'); hero('B');
+    $('boards').innerHTML = board('A') + board('B');
+  }
+  if (T) requestAnimationFrame(() => setTimeout(start, 30));
+  else $('loading').textContent = 'The 3D library did not load. Check the connection and reload.';
+
+  // Controls
+  document.querySelectorAll('[data-size]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-size]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('.board').forEach(bd => bd.style.setProperty('--cell', b.dataset.size + 'px'));
+  }));
+  document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-view]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    $('boards').classList.remove('cb', 'mono'); if (b.dataset.view) $('boards').classList.add(b.dataset.view);
+  }));
+
+  /* ---------- Elemental bursts ---------- */
+  const fx = $('fx'), ctx = fx.getContext('2d'); let W = 0, H = 0, dpr = 1, parts = [], running = false, last = 0;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function resize() { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; fx.width = W * dpr; fx.height = H * dpr; }
+  resize(); addEventListener('resize', resize);
+  function tick(now) {
+    const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    parts = parts.filter(p => (p.t += dt) < p.life);
+    for (const p of parts) { ctx.save(); p.draw(p.t / p.life, dt); ctx.restore(); }
+    if (parts.length) requestAnimationFrame(tick); else running = false;
+  }
+  const add = (p) => { p.t = 0; parts.push(p); if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick); } };
+  const rand = (a, b) => a + Math.random() * (b - a);
+  function burst(el, x, y, s) {
+    if (reduced) return;
+    const N = 16;
+    for (let i = 0; i < N; i++) {
+      const a = rand(0, Math.PI * 2), v = rand(0.5, 1.2) * s * 3.2;
+      let px = x, py = y, vx = Math.cos(a) * v, vy = Math.sin(a) * v, rot = rand(0, 6), spin = rand(-8, 8);
+      const size = rand(0.07, 0.13) * s;
+      if (el === 'fire') add({ life: rand(0.5, 0.9), draw(k, dt) { vy -= s * 3 * dt; vx *= 0.97; px += vx * dt; py += vy * dt; ctx.globalCompositeOperation = 'lighter'; const r = size * (1 - k * 0.7); const g = ctx.createRadialGradient(px, py, 0, px, py, r * 2.2); g.addColorStop(0, `rgba(255,240,180,${1 - k})`); g.addColorStop(0.35, `rgba(255,140,40,${0.9 * (1 - k)})`); g.addColorStop(1, 'rgba(255,60,0,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, r * 2.2, 0, 7); ctx.fill(); } });
+      if (el === 'water') add({ life: rand(0.55, 0.85), draw(k, dt) { vy += s * 9 * dt; px += vx * dt; py += vy * dt; ctx.globalAlpha = 1 - k; ctx.fillStyle = i % 3 ? '#7fd0f5' : '#e6f8ff'; ctx.translate(px, py); ctx.rotate(Math.atan2(vy, vx) + Math.PI / 2); ctx.beginPath(); ctx.moveTo(0, -size * 1.3); ctx.quadraticCurveTo(size, size * 0.4, 0, size * 0.8); ctx.quadraticCurveTo(-size, size * 0.4, 0, -size * 1.3); ctx.fill(); } });
+      if (el === 'leaf') add({ life: rand(0.9, 1.3), draw(k, dt) { vy += s * 2.2 * dt; vx *= 0.96; vy *= 0.97; px += vx * dt + Math.sin(k * 12 + i) * s * 0.4 * dt; py += vy * dt; rot += spin * dt; ctx.globalAlpha = Math.min(1, (1 - k) * 2); ctx.translate(px, py); ctx.rotate(rot); ctx.scale(1, Math.abs(Math.cos(rot * 1.7)) * 0.7 + 0.3); ctx.fillStyle = i % 2 ? '#6fcf55' : '#3f9a45'; ctx.beginPath(); ctx.ellipse(0, 0, size * 1.3, size * 0.55, 0, 0, 7); ctx.fill(); ctx.strokeStyle = '#d8f5b8'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-size * 1.2, 0); ctx.lineTo(size * 1.2, 0); ctx.stroke(); } });
+      if (el === 'wind' && i < 7) add({ life: rand(0.6, 0.9), draw(k) { const r = s * (0.25 + k * 0.9) * rand(0.98, 1.02), a0 = a + k * 4; ctx.globalAlpha = 1 - k; ctx.strokeStyle = i % 2 ? '#fff3c4' : '#ffe06a'; ctx.lineWidth = Math.max(1.5, s * 0.06 * (1 - k)); ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(x, y, r, a0, a0 + 1.3); ctx.stroke(); } });
+    }
+    if (el === 'water') add({ life: 0.5, draw(k) { ctx.globalAlpha = 1 - k; ctx.strokeStyle = '#bfeaff'; ctx.lineWidth = 3 * (1 - k) + 1; ctx.beginPath(); ctx.arc(x, y, s * (0.3 + k * 0.8), 0, 7); ctx.stroke(); } });
+  }
+  document.addEventListener('click', (e) => {
+    const p = e.target.closest('.piece'); if (!p) return;
+    const r = p.getBoundingClientRect();
+    p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop');
+    burst(p.dataset.el, r.left + r.width / 2, r.top + r.height / 2, r.width);
+  });
+})();
+</script>

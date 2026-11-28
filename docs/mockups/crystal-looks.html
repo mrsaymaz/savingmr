@@ -1,0 +1,409 @@
+<title>Elemental Crystal Looks</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800;900&display=swap">
+<style>
+/* Layout: the game's dungeon-night page with three cream cards, one per look; each card shows the four crystals large, then on a small board. */
+:root {
+  --night: #141a36; --night-2: #1d2550; --ink: #1d2550; --cream: #fbf3dc; --cream-2: #f1e5c3; --cream-3: #e2d3a8;
+  --gold: #f6c43f; --text: #3b3f5c; --on-night: #e9ecff; --on-night-muted: #aab2dd;
+  --display: "Baloo 2", "Nunito", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --body: "Nunito", system-ui, sans-serif;
+  color-scheme: dark;
+}
+body {
+  margin: 0; background: var(--night); color: var(--on-night); font-family: var(--body);
+  background-image: radial-gradient(circle at 15% 0%, #2a3d74 0, transparent 50%), radial-gradient(circle at 100% 100%, #23306a 0, transparent 45%);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 22px 40px;
+}
+.wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+header { display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { align-self: flex-start; font: 900 11.5px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); background: var(--gold); padding: 6px 10px; border-radius: 8px; }
+h1 { margin: 0; font: 800 clamp(30px, 5vw, 48px)/1.02 var(--display); text-wrap: balance; color: #fff; }
+.lede { margin: 0; max-width: 64ch; font: 700 15.5px/1.5 var(--body); color: var(--on-night-muted); }
+h2 { margin: 0; font: 800 23px/1.1 var(--display); color: var(--ink); }
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.seg { display: flex; flex-wrap: wrap; gap: 4px; background: var(--night-2); border-radius: 14px; padding: 4px; box-shadow: inset 0 0 0 2px #2c3870; }
+.seg button { border: 0; border-radius: 10px; padding: 8px 12px; cursor: pointer; background: transparent; color: var(--on-night-muted); font: 800 14px/1 var(--display); }
+.seg button[aria-pressed="true"] { background: var(--cream); color: var(--ink); }
+
+.looks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px; align-items: start; }
+.look { background: var(--cream); color: var(--text); border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 0 0 5px var(--ink), inset 0 -6px 0 var(--cream-3); min-width: 0; }
+.look-head { display: flex; align-items: center; gap: 10px; }
+.badge { width: 36px; height: 36px; flex: none; border-radius: 11px; display: grid; place-items: center; background: var(--ink); color: var(--gold); font: 800 21px/1 var(--display); }
+.pitch { margin: 0; font: 700 14px/1.45 var(--body); }
+.stage { border-radius: 18px; padding: 14px 6px 10px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: radial-gradient(circle at 50% 30%, #34417a, #171d40 75%); }
+.stage figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.stage figcaption { font: 800 12.5px/1 var(--display); color: #fff; }
+.stage .piece { width: min(100%, 84px); aspect-ratio: 1; }
+.points { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font: 700 13.5px/1.4 var(--body); }
+.points li { display: flex; gap: 8px; }
+.points li::before { content: ""; width: 8px; height: 8px; margin-top: 6px; flex: none; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 2px var(--ink); }
+.points b { color: var(--ink); }
+
+/* Board */
+.frame { align-self: center; padding: 5px; border-radius: 18px; background: var(--cream-2); box-shadow: inset 0 -5px 0 var(--cream-3), 0 8px 20px rgba(0,0,0,.18); max-width: 100%; }
+.board { --cell: 56px; display: grid; grid-template-columns: repeat(5, var(--cell)); grid-auto-rows: var(--cell); border-radius: 13px; background-color: #f9eed3;
+  background-image: linear-gradient(45deg, rgba(0,0,0,.035) 25%, transparent 25%, transparent 75%, rgba(0,0,0,.035) 75%), linear-gradient(45deg, rgba(0,0,0,.035) 25%, transparent 25%, transparent 75%, rgba(0,0,0,.035) 75%); }
+.board .cell { padding: 3px; box-sizing: border-box; min-width: 0; }
+.board .piece { width: 100%; height: 100%; }
+.word { width: 100%; height: 100%; box-sizing: border-box; border-radius: 14%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font: 800 calc(var(--cell) * .25)/1 var(--display); }
+.word i { font: 900 calc(var(--cell) * .14)/1 var(--body); font-style: normal; letter-spacing: .06em; color: #fff; padding: 2px 4px; border-radius: 4px; }
+.word.en { background: #fff; color: #1f3f8f; box-shadow: inset 0 -4px 0 #c9d5f2, 0 0 0 2px #c9d5f2; }
+.word.en i { background: #1f3f8f; }
+.word.tr { background: #ffe8e4; color: #c22b3b; box-shadow: inset 0 -4px 0 #f2c3bd, 0 0 0 2px #f2c3bd; }
+.word.tr i { background: #c22b3b; }
+body.cb .stage, body.cb .frame { filter: url(#deutan); }
+body.mono .stage, body.mono .frame { filter: grayscale(1) contrast(1.05); }
+
+/* Pieces */
+.piece { position: relative; cursor: pointer; border: 0; padding: 0; background: none; display: block; }
+.piece .inner { position: absolute; inset: 0; }
+.piece .art { position: absolute; left: -6%; top: -6%; width: 112%; height: 112%; pointer-events: none; user-select: none; }
+.piece svg.sym { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.piece:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 12px; }
+.piece.pop .inner { animation: pop .45s cubic-bezier(.3,1.6,.5,1); }
+@keyframes pop { 30% { transform: scale(.55); opacity: .25; } }
+/* Look 1: twinkling star glints */
+.glint { position: absolute; width: 34%; aspect-ratio: 1; pointer-events: none; animation: twinkle 2.6s ease-in-out infinite; opacity: 0; }
+.glint svg { width: 100%; height: 100%; display: block; }
+@keyframes twinkle { 0%, 55%, 100% { opacity: 0; transform: scale(.3) rotate(0); } 70% { opacity: 1; transform: scale(1) rotate(45deg); } }
+/* Look 2: the element inside breathes */
+.L2 .inner { animation: glow 2.4s ease-in-out infinite; }
+@keyframes glow { 50% { filter: brightness(1.12) saturate(1.1); transform: translateY(-2%); } }
+/* Look 3: a little bounce now and then */
+.L3 .inner { animation: bob 3.2s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes bob { 0%, 80%, 100% { transform: none; } 86% { transform: scale(1.06, .92); } 93% { transform: scale(.97, 1.05) translateY(-4%); } }
+.piece:nth-child(2n) .inner, .cell:nth-child(3n) .inner { animation-delay: -1.1s; }
+.cell:nth-child(5n+1) .inner { animation-delay: -2s; }
+
+.choose { background: var(--cream); color: var(--text); border-radius: 20px; padding: 16px 18px; box-shadow: 0 0 0 5px var(--ink); display: flex; flex-direction: column; gap: 8px; font: 700 14.5px/1.5 var(--body); }
+.choose p { margin: 0; max-width: 72ch; }
+.choose b { color: var(--ink); }
+.loading { grid-column: 1 / -1; font: 800 15px/1.3 var(--display); color: var(--on-night-muted); text-align: center; padding: 40px 0; }
+#fx { position: fixed; inset: 0; pointer-events: none; z-index: 10; width: 100%; height: 100%; }
+@media (prefers-reduced-motion: reduce) { .piece .inner, .glint, .piece.pop .inner { animation: none !important; } .glint { opacity: .8; } }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="deutan"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/></filter>
+</svg>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Word Rescue · elemental crystals</span>
+    <h1>Three looks for the elemental crystals</h1>
+    <p class="lede">The four outlines stay the same in every look: a round water orb, a fire flame, a leaf and a rounded wind square. What changes is the finish. Tap any crystal to see it burst, and use the buttons to check small phones and colour-blind views.</p>
+  </header>
+
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Board size">
+      <button id="sizeS" data-size="40">Small phone</button><button id="sizeM" data-size="56" aria-pressed="true">Phone</button><button id="sizeL" data-size="72">Tablet</button>
+    </div>
+    <div class="seg" role="group" aria-label="Colour view">
+      <button id="viewN" data-view="" aria-pressed="true">Full colour</button><button id="viewCb" data-view="cb">Red-green colour-blind</button><button id="viewMono" data-view="mono">No colour</button>
+    </div>
+  </div>
+
+  <section class="looks" id="looks"><p class="loading" id="loading">Rendering the 3D crystals…</p></section>
+
+  <section class="choose">
+    <p><b>Which look?</b> Reply with 1, 2 or 3. You can also mix them, for example “3, with the inner flame from 2”, or ask me to push one further.</p>
+    <p>Whichever you pick, power tiles get a supercharged version of the same crystal. Light graphics keeps a matching flat drawing.</p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+  const T = window.THREE, $ = (id) => document.getElementById(id);
+  const ELEMENTS = ['water', 'fire', 'leaf', 'wind'];
+  const NAME = { water: 'Water', fire: 'Fire', leaf: 'Leaf', wind: 'Wind' };
+  const LOOKS = [
+    { id: 1, name: 'Cut Jewels', pitch: 'Real gemstone cuts with dozens of sharp facets that catch the light, and white star glints that twinkle. Precious and premium, like a classic jewel puzzle.',
+      points: ['<b>Shapes:</b> a round brilliant, a flame-shaped pear cut, a marquise leaf and a cushion cut.', '<b>Movement:</b> star glints twinkle across the facets.', '<b>Best for:</b> a rich, shiny treasure feel.'] },
+    { id: 2, name: 'Spirit Glass', pitch: 'Clear glass crystals with the element alive inside: a burning flame, a pool of water with bubbles, a sprouting leaf, a glowing swirl of wind.',
+      points: ['<b>Shapes:</b> soft glass shells, each holding its element as the symbol.', '<b>Movement:</b> the element inside glows and breathes; in the game it could flicker, ripple and turn.', '<b>Best for:</b> a magical feel that matches the rescue story.'] },
+    { id: 3, name: 'Toy Gloss', pitch: 'Soft, puffy shapes with a bold dark outline, a big glossy shine and a raised white symbol, like the top mobile puzzle games.',
+      points: ['<b>Shapes:</b> plump and rounded, easy to see at a glance.', '<b>Movement:</b> a squishy little bounce now and then.', '<b>Best for:</b> reading fast on small phones, and younger players.'] }
+  ];
+  const COL1 = { fire: ['#ffb02e', '#b8240a'], water: ['#5ec8ff', '#0a40a8'], leaf: ['#86e45c', '#0d6a28'], wind: ['#ffe14a', '#c07a00'] };
+  const COL = { fire: ['#ffcf5a', '#e0410f'], water: ['#7fdcff', '#1458c0'], leaf: ['#a6ec6c', '#1f8a3a'], wind: ['#fff09a', '#e09a00'] };
+  const GLYPH = {
+    fire: '<path d="M50 24C57 37 67 42 67 57C67 67 59 75 50 75C41 75 33 67 33 57C33 48 39 44 42 38C43 46 46 50 50 50C47 41 46 33 50 24Z" fill="#fff"/>',
+    water: '<path d="M50 24C58 38 67 47 67 58C67 68 59 75 50 75C41 75 33 68 33 58C33 47 42 38 50 24Z" fill="#fff"/>',
+    leaf: '<path d="M30 70L70 30" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M44 56l-9-14M56 44l-5-14M44 56l14 5M56 44l14 3" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/>',
+    wind: '<path d="M50 50m-4 0a4 4 0 1 1 8 0a9 9 0 1 1-17 1a14 14 0 1 1 27-3a19 19 0 1 1-35 6" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>'
+  };
+  const SYM_POS = { fire: 'translate(50 60) scale(.62) translate(-50 -50)', water: 'translate(50 50) scale(.62) translate(-50 -50)', leaf: 'translate(50 50) scale(.9) translate(-50 -50)', wind: 'translate(50 50) scale(1.05) translate(-50 -50)' };
+
+  /* ---------- Outlines (100-unit tile box) ---------- */
+  const OUTLINE = {
+    fire: 'M50 3C57 17 70 25 77 40C84 55 82 74 72 85C64 94 56 97 50 97C44 97 36 94 28 85C18 74 16 55 23 41C27 33 33 29 36 22C38 32 41 37 46 39C44 27 45 14 50 3Z',
+    fireSoft: 'M50 6C60 20 76 32 79 52C82 76 66 95 50 95C34 95 18 76 21 52C23 38 32 30 38 22C40 32 44 36 47 37C45 27 46 16 50 6Z',
+    leaf: 'M10 90C8 50 34 12 90 10C92 50 66 88 10 90Z'
+  };
+  function shapeFrom(kind, scale) {
+    const k = (x, y) => [(x - 50) / 45 * scale, -(y - 50) / 45 * scale], s = new T.Shape();
+    if (kind === 'water') { s.absarc(0, 0, 44 / 45 * scale, 0, Math.PI * 2, false); return s; }
+    if (kind === 'wind') {
+      const [ax, ay] = k(12, 12), [bx, by] = k(88, 88), r = 20 / 45 * scale;
+      s.moveTo(ax + r, ay); s.lineTo(bx - r, ay); s.quadraticCurveTo(bx, ay, bx, ay - r); s.lineTo(bx, by + r); s.quadraticCurveTo(bx, by, bx - r, by);
+      s.lineTo(ax + r, by); s.quadraticCurveTo(ax, by, ax, by + r); s.lineTo(ax, ay - r); s.quadraticCurveTo(ax, ay, ax + r, ay); return s;
+    }
+    const d = OUTLINE[kind], tok = d.match(/[MLCZ]|-?\d*\.?\d+/g); let i = 0, cmd = 'M'; const n = () => parseFloat(tok[i++]);
+    while (i < tok.length) {
+      if (/[MLCZ]/.test(tok[i])) { cmd = tok[i++]; if (cmd === 'Z') continue; }
+      if (cmd === 'M') { s.moveTo(...k(n(), n())); cmd = 'L'; } else if (cmd === 'L') s.lineTo(...k(n(), n()));
+      else if (cmd === 'C') { const a = k(n(), n()), b = k(n(), n()), c = k(n(), n()); s.bezierCurveTo(...a, ...b, ...c); }
+    }
+    return s;
+  }
+  const pts = (shape, n) => { const p = shape.getSpacedPoints(n); if (p[0].distanceTo(p[p.length - 1]) < 1e-4) p.pop(); return p; };
+  const lin = (c) => new T.Color(c).convertSRGBToLinear();
+
+  /* ---------- Look 1: brilliant-style cut with many facets ---------- */
+  function jewel(outline, cx, cy, crown, seed) {
+    const n = outline.length, pos = [], col = [];
+    const c = new T.Vector2(cx, cy), L = (a, b, t) => new T.Vector2(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t);
+    const A = outline, B = [], C = [], D = [];
+    for (let i = 0; i < n; i++) { const m = L(A[i], A[(i + 1) % n], 0.5); B.push(L(c, m, 0.86)); C.push(L(c, A[i], 0.66)); D.push(L(c, m, 0.5)); }
+    const zA = 0, zB = 0.14 * crown, zC = 0.26 * crown, zD = 0.33 * crown, back = -0.08;
+    let s = seed; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const P = (p, z) => [p.x, p.y, z];
+    const tri = (a, b, d) => { pos.push(...a, ...b, ...d); const j = 0.86 + rnd() * 0.28; col.push(j, j, j, j, j, j, j, j, j); };
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      tri(P(A[i], zA), P(A[j], zA), P(B[i], zB));          // girdle facets
+      tri(P(B[i], zB), P(A[j], zA), P(B[j], zB));
+      tri(P(B[i], zB), P(B[j], zB), P(C[j], zC));          // upper girdle
+      tri(P(B[i], zB), P(C[j], zC), P(C[i], zC));
+      tri(P(C[i], zC), P(C[j], zC), P(D[i], zD));          // star facets
+      tri(P(c, zD), P(D[i], zD), P(D[(i + n - 1) % n], zD)); // table
+      tri(P(C[i], zC), P(D[i], zD), P(D[(i + n - 1) % n], zD));
+      tri(P(A[i], zA), P(A[i], back), P(A[j], zA)); tri(P(A[j], zA), P(A[i], back), P(A[j], back));
+    }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
+    g.userData.jitter = col; return g;
+  }
+  function tint(g, a, b, mode) {
+    const ca = lin(a), cb = lin(b), P = g.attributes.position, J = g.userData.jitter, out = [];
+    for (let i = 0; i < P.count; i++) {
+      const x = P.getX(i), y = P.getY(i), z = P.getZ(i);
+      let t = mode === 'flame' ? 0.15 + Math.max(0, y + 0.5) * 0.5 : 0.5 - (y - x * 0.4) * 0.45 - (z - 0.2) * 0.3;
+      t = Math.max(0, Math.min(1, t)); const j = J ? J[i * 3] : 1;
+      out.push((ca.r + (cb.r - ca.r) * t) * j, (ca.g + (cb.g - ca.g) * t) * j, (ca.b + (cb.b - ca.b) * t) * j);
+    }
+    g.setAttribute('color', new T.Float32BufferAttribute(out, 3));
+  }
+  /* ---------- Puffy shapes (looks 2 and 3) ---------- */
+  function puffy(shape, depth, bevel, bevelT) {
+    const g = new T.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelThickness: bevelT, bevelSize: bevel, bevelOffset: 0, bevelSegments: 8, curveSegments: 40 });
+    g.translate(0, 0, -depth / 2); g.computeVertexNormals(); return g;
+  }
+  const flameTongue = (h, w) => { const p = []; for (let i = 0; i <= 12; i++) { const t = i / 12; p.push(new T.Vector2(Math.sin(Math.PI * Math.pow(t, 0.8)) * w * (1 - t * 0.55), t * h)); } return new T.LatheGeometry(p, 18); };
+
+  /* ---------- Studio ---------- */
+  const SIZE = 256, HALF = 1.25;
+  function render() {
+    const cv = document.createElement('canvas'); cv.width = cv.height = SIZE;
+    const r = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, preserveDrawingBuffer: true });
+    r.setPixelRatio(1); r.setSize(SIZE, SIZE, false); r.outputEncoding = T.sRGBEncoding; r.setClearColor(0, 0);
+    const envScene = new T.Scene(), sg = new T.SphereGeometry(10, 24, 12), SP = sg.attributes.position, cc = [];
+    for (let i = 0; i < SP.count; i++) { const h = Math.max(0, Math.min(1, (SP.getY(i) / 10 + 0.3) / 1.2)); cc.push(0.02 + 0.98 * h * h, 0.02 + 0.94 * h * h, 0.04 + 0.86 * h * h); }
+    sg.setAttribute('color', new T.Float32BufferAttribute(cc, 3));
+    envScene.add(new T.Mesh(sg, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide })));
+    const panel = (x, y, z, w, h, c) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: c, side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); envScene.add(m); };
+    panel(-4, 5, 5, 4, 2.5, 0xffffff); panel(5, 3, 4, 1.6, 4, 0xffffff); panel(0, -4, 6, 7, 1, 0x9fb4ff); panel(-6, -1, 2, 1.2, 4, 0xfff0d0); panel(2, 6, 1, 3, 1, 0xffffff);
+    const pm = new T.PMREMGenerator(r), env = pm.fromScene(envScene, 0.005).texture;
+    const scene = new T.Scene(); scene.environment = env;
+    const cam = new T.OrthographicCamera(-HALF, HALF, HALF, -HALF, 0.1, 20); cam.position.set(0, 0, 6); cam.lookAt(0, 0, 0);
+    const amb = new T.AmbientLight(0xffffff, 0.15); scene.add(amb);
+    const key = new T.DirectionalLight(0xfff4e0, 1.6); key.position.set(-2.5, 4, 2.4); scene.add(key);
+    const back = new T.DirectionalLight(0xbfd8ff, 0.7); back.position.set(3, -2, 2); scene.add(back);
+    const out = document.createElement('canvas'); out.width = out.height = SIZE; const o = out.getContext('2d');
+    const tmp = document.createElement('canvas'); tmp.width = tmp.height = SIZE; const t2 = tmp.getContext('2d');
+    const tilt = (g) => { g.rotation.x = -0.3; g.rotation.y = 0.1; return g; };
+    const shot = (grp) => { scene.add(grp); r.render(scene, cam); scene.remove(grp); };
+    const urls = {};
+    const save = (name) => { urls[name] = out.toDataURL('image/png'); };
+    const glowUnder = (color, blur, times) => { o.save(); o.globalCompositeOperation = 'lighter'; o.shadowColor = color; o.shadowBlur = blur; o.shadowOffsetX = SIZE * 2; for (let i = 0; i < (times || 2); i++) o.drawImage(cv, -SIZE * 2, 0); o.restore(); };
+    const dropShadow = () => { o.save(); o.shadowColor = 'rgba(30,15,10,.45)'; o.shadowBlur = 10; o.shadowOffsetY = 8; o.drawImage(cv, 0, 0); o.restore(); };
+    const em = (c, k) => lin(c).multiplyScalar(k);
+
+    /* Look 1: Cut Jewels */
+    const J = {
+      water: () => pts(shapeFrom('water', 1), 12),
+      fire: () => pts(shapeFrom('fireSoft', 1.04), 14),
+      leaf: () => pts(shapeFrom('leaf', 1), 12),
+      wind: () => pts(shapeFrom('wind', 1), 16)
+    };
+    ELEMENTS.forEach((el, k) => {
+      const g = jewel(J[el](), 0, el === 'fire' ? -0.12 : 0, el === 'leaf' ? 0.9 : 1.15, 7 + k * 13);
+      tint(g, COL1[el][0], COL1[el][1], el === 'fire' ? 'flame' : '');
+      const m = new T.Mesh(g, new T.MeshPhysicalMaterial({ vertexColors: true, flatShading: true, side: T.DoubleSide, metalness: 0.35, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 0.95, emissive: em(COL1[el][0], 0.06) }));
+      const grp = tilt(new T.Group()); grp.add(m); shot(grp);
+      o.clearRect(0, 0, SIZE, SIZE); glowUnder(COL1[el][0], 22, 1); dropShadow(); save(`1-${el}`);
+    });
+
+    /* Look 2: Spirit Glass */
+    ELEMENTS.forEach((el) => {
+      const kind = el === 'fire' ? 'fireSoft' : el;
+      const shell = puffy(shapeFrom(kind, 0.8), 0.18, 0.16, 0.3);
+      // the element inside
+      const inner = new T.Group();
+      const bright = (c, o) => new T.MeshBasicMaterial(Object.assign({ color: lin(c) }, o || {}));
+      if (el === 'fire') {
+        [[0, -0.55, 0.95, 0.42, '#ff5a1a'], [-0.22, -0.5, 0.62, 0.26, '#ff8a2a'], [0.24, -0.5, 0.7, 0.26, '#ff8a2a'], [0, -0.5, 0.58, 0.24, '#ffd84a'], [0, -0.48, 0.34, 0.14, '#fff6c8']].forEach(([x, y, h, w, c], i) => {
+          const f = new T.Mesh(flameTongue(h, w), bright(c)); f.position.set(x, y, 0.02 + i * 0.03); f.rotation.z = x * -0.5; f.scale.z = 0.4; inner.add(f);
+        });
+      } else if (el === 'water') {
+        const ws = new T.Shape(); ws.moveTo(-0.62, -0.05);
+        for (let i = 0; i <= 20; i++) { const x = -0.62 + 1.24 * i / 20; ws.lineTo(x, -0.05 + Math.sin(i / 20 * Math.PI * 3) * 0.06); }
+        ws.absarc(0, -0.05, 0.62, 0, -Math.PI, true);
+        const wg = new T.ExtrudeGeometry(ws, { depth: 0.3, bevelEnabled: false, curveSegments: 24 }); wg.translate(0, 0, -0.15);
+        inner.add(new T.Mesh(wg, new T.MeshStandardMaterial({ color: lin('#1e7fe0'), emissive: em('#2a9bff', 0.55), roughness: 0.2 })));
+        [[-0.2, -0.3, 0.07], [0.15, -0.42, 0.05], [0.3, -0.18, 0.04], [-0.05, 0.18, 0.05], [0.12, 0.34, 0.035]].forEach(([x, y, s]) => { const b = new T.Mesh(new T.SphereGeometry(s, 12, 8), bright('#ffffff')); b.position.set(x, y, 0.2); inner.add(b); });
+      } else if (el === 'leaf') {
+        const stem = new T.Mesh(new T.CylinderGeometry(0.05, 0.06, 0.75, 8), bright('#f4ffe0')); stem.position.set(0.02, -0.15, 0); stem.rotation.z = -0.3; inner.add(stem);
+        const lf = new T.Shape(); lf.moveTo(0, 0); lf.bezierCurveTo(0.1, 0.25, 0.35, 0.32, 0.55, 0.3); lf.bezierCurveTo(0.45, 0.08, 0.22, -0.04, 0, 0);
+        lf.curves.forEach(() => {}); const lg = new T.ExtrudeGeometry(lf, { depth: 0.04, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.02, bevelSegments: 3 });
+        const lmat = new T.MeshBasicMaterial({ color: lin('#f0ffd8') });
+        const l1 = new T.Mesh(lg, lmat); l1.scale.setScalar(1.25); l1.position.set(0.12, 0.15, 0); inner.add(l1);
+        const l2 = new T.Mesh(lg, lmat); l2.position.set(-0.05, -0.02, 0.02); l2.scale.set(-1.05, 1.05, 1); inner.add(l2);
+        const bud = new T.Mesh(new T.SphereGeometry(0.07, 12, 8), bright('#c8ff9a')); bud.position.set(0.12, 0.2, 0.05); inner.add(bud);
+      } else {
+        const curvePts = []; for (let i = 0; i <= 60; i++) { const t = i / 60, a = t * Math.PI * 3.2, rr = 0.06 + t * 0.52; curvePts.push(new T.Vector3(Math.cos(a) * rr, Math.sin(a) * rr, (t - 0.5) * 0.2)); }
+        const tube = new T.TubeGeometry(new T.CatmullRomCurve3(curvePts), 120, 0.07, 8, false);
+        inner.add(new T.Mesh(tube, bright('#ffffff')));
+        [[0.45, 0.35, 0.05], [-0.45, -0.3, 0.04], [0.5, -0.38, 0.035]].forEach(([x, y, s]) => { const b = new T.Mesh(new T.SphereGeometry(s, 10, 8), bright('#ffffff')); b.position.set(x, y, 0.1); inner.add(b); });
+      }
+      // inner glow first
+      const gi = tilt(new T.Group()); gi.add(inner); shot(gi);
+      o.clearRect(0, 0, SIZE, SIZE); glowUnder(COL[el][0], 30);
+      // tinted glass back face, the element, then the clear front face
+      const backM = new T.MeshPhysicalMaterial({ color: lin(COL1[el][0]), emissive: em(COL1[el][1], 0.3), transparent: true, opacity: el === 'leaf' || el === 'wind' ? 0.5 : 0.62, side: T.BackSide, roughness: 0.1, metalness: 0, envMapIntensity: 0.8, depthWrite: false });
+      const frontM = new T.MeshPhysicalMaterial({ color: lin(COL[el][0]), transparent: true, opacity: 0.16, roughness: 0.02, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.01, envMapIntensity: 2.4, depthWrite: false });
+      const grp = tilt(new T.Group());
+      const bm = new T.Mesh(shell, backM); bm.renderOrder = 0; grp.add(bm);
+      inner.children.forEach(ch => { ch.renderOrder = 1; }); grp.add(inner);
+      const fm = new T.Mesh(shell, frontM); fm.renderOrder = 2; grp.add(fm);
+      shot(grp);
+      // A thin outline in the element's own deep colour keeps the glass crisp on the light board.
+      t2.globalCompositeOperation = 'source-over'; t2.clearRect(0, 0, SIZE, SIZE); t2.drawImage(cv, 0, 0); t2.globalCompositeOperation = 'source-in'; t2.fillStyle = COL1[el][1]; t2.fillRect(0, 0, SIZE, SIZE);
+      for (let a = 0; a < 12; a++) o.drawImage(tmp, Math.cos(a / 12 * 6.283) * 3.5, Math.sin(a / 12 * 6.283) * 3.5);
+      dropShadow();
+      // A curved glass highlight and a bright rim, kept inside the shape.
+      t2.globalCompositeOperation = 'source-over'; t2.clearRect(0, 0, SIZE, SIZE); t2.drawImage(cv, 0, 0); t2.globalCompositeOperation = 'source-atop';
+      t2.fillStyle = 'rgba(255,255,255,.75)'; t2.beginPath(); t2.ellipse(SIZE * 0.4, SIZE * 0.36, SIZE * 0.3, SIZE * 0.22, -0.6, Math.PI * 1.05, Math.PI * 1.55); t2.ellipse(SIZE * 0.43, SIZE * 0.4, SIZE * 0.25, SIZE * 0.17, -0.6, Math.PI * 1.55, Math.PI * 1.05, true); t2.fill();
+      t2.globalCompositeOperation = 'destination-in'; t2.drawImage(cv, 0, 0); o.drawImage(tmp, 0, 0);
+      save(`2-${el}`);
+    });
+
+    /* Look 3: Toy Gloss */
+    ELEMENTS.forEach((el) => {
+      const kind = el === 'fire' ? 'fireSoft' : el;
+      const g = puffy(shapeFrom(kind, 0.78), 0.12, 0.17, 0.36);
+      const P = g.attributes.position, ca = lin(COL[el][0]), cb = lin(COL[el][1]), cl = [];
+      for (let i = 0; i < P.count; i++) { const t = Math.max(0, Math.min(1, 0.5 - P.getY(i) * 0.55 - P.getZ(i) * 0.4)); cl.push(ca.r + (cb.r - ca.r) * t, ca.g + (cb.g - ca.g) * t, ca.b + (cb.b - ca.b) * t); }
+      g.setAttribute('color', new T.Float32BufferAttribute(cl, 3));
+      const m = new T.Mesh(g, new T.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.32, metalness: 0, clearcoat: 0.6, clearcoatRoughness: 0.25, envMapIntensity: 0.6, emissive: em(COL[el][0], 0.1) }));
+      const grp = tilt(new T.Group()); grp.add(m); shot(grp);
+      // A bold dark outline, a drop shadow, then the shape and a big soft shine.
+      t2.clearRect(0, 0, SIZE, SIZE); t2.globalCompositeOperation = 'source-over'; t2.drawImage(cv, 0, 0); t2.globalCompositeOperation = 'source-in'; t2.fillStyle = '#1d2550'; t2.fillRect(0, 0, SIZE, SIZE);
+      o.clearRect(0, 0, SIZE, SIZE);
+      o.save(); o.shadowColor = 'rgba(20,15,40,.5)'; o.shadowBlur = 8; o.shadowOffsetY = 9; o.drawImage(tmp, 0, 0); o.restore();
+      for (let a = 0; a < 16; a++) o.drawImage(tmp, Math.cos(a / 16 * 6.283) * 6, Math.sin(a / 16 * 6.283) * 6);
+      o.drawImage(cv, 0, 0);
+      t2.globalCompositeOperation = 'source-over'; t2.clearRect(0, 0, SIZE, SIZE); t2.drawImage(cv, 0, 0); t2.globalCompositeOperation = 'source-atop';
+      const gr = t2.createRadialGradient(SIZE * 0.36, SIZE * 0.3, 2, SIZE * 0.36, SIZE * 0.3, SIZE * 0.3);
+      gr.addColorStop(0, 'rgba(255,255,255,.85)'); gr.addColorStop(0.45, 'rgba(255,255,255,.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+      t2.fillStyle = gr; t2.beginPath(); t2.ellipse(SIZE * 0.38, SIZE * 0.3, SIZE * 0.26, SIZE * 0.15, -0.5, 0, 6.283); t2.fill();
+      t2.globalCompositeOperation = 'destination-in'; t2.drawImage(cv, 0, 0);
+      o.drawImage(tmp, 0, 0);
+      save(`3-${el}`);
+    });
+    env.dispose(); pm.dispose(); r.dispose();
+    return urls;
+  }
+
+  /* ---------- Page ---------- */
+  let URLS = {};
+  const STAR = '<svg viewBox="0 0 40 40"><path d="M20 0L23 17 40 20 23 23 20 40 17 23 0 20 17 17Z" fill="#fff"/><circle cx="20" cy="20" r="5" fill="#fff"/></svg>';
+  function symbol(look, el) {
+    if (look === 2) return '';
+    const g = GLYPH[el], dark = g.replace(/#fff/g, '#000');
+    if (look === 1) return `<svg class="sym" viewBox="0 0 100 100" aria-hidden="true"><g transform="${SYM_POS[el]}"><g transform="translate(0 2)" opacity=".28">${dark}</g><g opacity=".7">${g}</g></g></svg>`;
+    return `<svg class="sym" viewBox="0 0 100 100" aria-hidden="true"><g transform="${SYM_POS[el]}"><g transform="translate(0 4)" opacity=".45">${dark}</g>${g}</g></svg>`;
+  }
+  function piece(look, el) {
+    const glints = look === 1 ? `<span class="glint" style="left:18%;top:12%">${STAR}</span><span class="glint" style="left:52%;top:46%;width:24%;animation-delay:-1.3s">${STAR}</span>` : '';
+    return `<button class="piece L${look} ${el}" data-el="${el}" aria-label="${NAME[el]}"><span class="inner"><img class="art" src="${URLS[look + '-' + el]}" alt="">${symbol(look, el)}${glints}</span></button>`;
+  }
+  const LAYOUT = ['wind fire leaf water fire', 'water water EN:cat fire leaf', 'leaf wind fire TR:kedi wind'];
+  function card(L) {
+    const hero = ELEMENTS.map(el => `<figure>${piece(L.id, el)}<figcaption>${NAME[el]}</figcaption></figure>`).join('');
+    const cells = LAYOUT.join(' ').split(' ').map(t => {
+      if (t.includes(':')) { const [lang, w] = t.split(':'); return `<div class="cell"><div class="word ${lang.toLowerCase()}"><i>${lang}</i>${w}</div></div>`; }
+      return `<div class="cell">${piece(L.id, t)}</div>`;
+    }).join('');
+    return `<article class="look"><div class="look-head"><span class="badge">${L.id}</span><h2>${L.name}</h2></div>
+      <p class="pitch">${L.pitch}</p>
+      <div class="stage">${hero}</div>
+      <div class="frame"><div class="board">${cells}</div></div>
+      <ul class="points">${L.points.map(p => `<li><span>${p}</span></li>`).join('')}</ul></article>`;
+  }
+  function start() {
+    try { URLS = render(); } catch (e) { $('loading').textContent = 'This browser could not draw the 3D crystals. Try another browser or device.'; console.error(e); return; }
+    $('looks').innerHTML = LOOKS.map(card).join('');
+    setSize(document.querySelector('[data-size][aria-pressed="true"]').dataset.size);
+  }
+  if (T) requestAnimationFrame(() => setTimeout(start, 30)); else $('loading').textContent = 'The 3D library did not load. Check the connection and reload.';
+
+  function setSize(px) { document.querySelectorAll('.board').forEach(b => b.style.setProperty('--cell', px + 'px')); }
+  document.querySelectorAll('[data-size]').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('[data-size]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); setSize(b.dataset.size); }));
+  document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-view]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    document.body.classList.remove('cb', 'mono'); if (b.dataset.view) document.body.classList.add(b.dataset.view);
+  }));
+
+  /* ---------- Elemental bursts ---------- */
+  const fx = $('fx'), ctx = fx.getContext('2d'); let W = 0, H = 0, dpr = 1, parts = [], running = false, last = 0;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function resize() { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; fx.width = W * dpr; fx.height = H * dpr; }
+  resize(); addEventListener('resize', resize);
+  function tick(now) {
+    const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    parts = parts.filter(p => (p.t += dt) < p.life);
+    for (const p of parts) { ctx.save(); p.draw(p.t / p.life, dt); ctx.restore(); }
+    if (parts.length) requestAnimationFrame(tick); else running = false;
+  }
+  const add = (p) => { p.t = 0; parts.push(p); if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick); } };
+  const rand = (a, b) => a + Math.random() * (b - a);
+  function burst(el, look, x, y, s) {
+    if (reduced) return;
+    // Cut Jewels add glittering shards to every burst
+    if (look === 1) for (let i = 0; i < 9; i++) { const a = rand(0, 6.28), v = rand(1.5, 3) * s; let px = x, py = y, vx = Math.cos(a) * v, vy = Math.sin(a) * v - s, rot = rand(0, 6); const sz = rand(0.06, 0.11) * s, c = COL[el][i % 2];
+      add({ life: rand(0.5, 0.8), draw(k, dt) { vy += s * 8 * dt; px += vx * dt; py += vy * dt; rot += dt * 9; ctx.globalAlpha = 1 - k; ctx.translate(px, py); ctx.rotate(rot); ctx.scale(Math.abs(Math.cos(rot * 2)) * 0.7 + 0.3, 1); ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(0, -sz * 1.2); ctx.lineTo(sz * 0.7, sz * 0.6); ctx.lineTo(-sz * 0.7, sz * 0.6); ctx.fill(); } }); }
+    for (let i = 0; i < 16; i++) {
+      const a = rand(0, Math.PI * 2), v = rand(0.5, 1.2) * s * 3.2;
+      let px = x, py = y, vx = Math.cos(a) * v, vy = Math.sin(a) * v, rot = rand(0, 6), spin = rand(-8, 8);
+      const size = rand(0.07, 0.13) * s;
+      if (el === 'fire') add({ life: rand(0.5, 0.9), draw(k, dt) { vy -= s * 3 * dt; vx *= 0.97; px += vx * dt; py += vy * dt; ctx.globalCompositeOperation = 'lighter'; const r = size * (1 - k * 0.7); const g = ctx.createRadialGradient(px, py, 0, px, py, r * 2.2); g.addColorStop(0, `rgba(255,240,180,${1 - k})`); g.addColorStop(0.35, `rgba(255,140,40,${0.9 * (1 - k)})`); g.addColorStop(1, 'rgba(255,60,0,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, r * 2.2, 0, 7); ctx.fill(); } });
+      if (el === 'water') add({ life: rand(0.55, 0.85), draw(k, dt) { vy += s * 9 * dt; px += vx * dt; py += vy * dt; ctx.globalAlpha = 1 - k; ctx.fillStyle = i % 3 ? '#7fd0f5' : '#e6f8ff'; ctx.translate(px, py); ctx.rotate(Math.atan2(vy, vx) + Math.PI / 2); ctx.beginPath(); ctx.moveTo(0, -size * 1.3); ctx.quadraticCurveTo(size, size * 0.4, 0, size * 0.8); ctx.quadraticCurveTo(-size, size * 0.4, 0, -size * 1.3); ctx.fill(); } });
+      if (el === 'leaf') add({ life: rand(0.9, 1.3), draw(k, dt) { vy += s * 2.2 * dt; vx *= 0.96; vy *= 0.97; px += vx * dt + Math.sin(k * 12 + i) * s * 0.4 * dt; py += vy * dt; rot += spin * dt; ctx.globalAlpha = Math.min(1, (1 - k) * 2); ctx.translate(px, py); ctx.rotate(rot); ctx.scale(1, Math.abs(Math.cos(rot * 1.7)) * 0.7 + 0.3); ctx.fillStyle = i % 2 ? '#6fcf55' : '#3f9a45'; ctx.beginPath(); ctx.ellipse(0, 0, size * 1.3, size * 0.55, 0, 0, 7); ctx.fill(); } });
+      if (el === 'wind' && i < 7) add({ life: rand(0.6, 0.9), draw(k) { const r = s * (0.25 + k * 0.9), a0 = a + k * 4; ctx.globalAlpha = 1 - k; ctx.strokeStyle = i % 2 ? '#fff3c4' : '#ffe06a'; ctx.lineWidth = Math.max(1.5, s * 0.06 * (1 - k)); ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(x, y, r, a0, a0 + 1.3); ctx.stroke(); } });
+    }
+    if (el === 'water') add({ life: 0.5, draw(k) { ctx.globalAlpha = 1 - k; ctx.strokeStyle = '#bfeaff'; ctx.lineWidth = 3 * (1 - k) + 1; ctx.beginPath(); ctx.arc(x, y, s * (0.3 + k * 0.8), 0, 7); ctx.stroke(); } });
+  }
+  document.addEventListener('click', (e) => {
+    const p = e.target.closest('.piece'); if (!p) return;
+    const r = p.getBoundingClientRect(), look = +(p.className.match(/L(\d)/) || [0, 1])[1];
+    p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop');
+    burst(p.dataset.el, look, r.left + r.width / 2, r.top + r.height / 2, r.width);
+  });
+})();
+</script>

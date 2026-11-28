@@ -1,0 +1,545 @@
+<title>Rune Vault Styles</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800;900&display=swap">
+<style>
+/* Layout: the game's dungeon-night page. Three playable Rune Vault cards side by side, one per way of playing; one switch sets the sentence length for all three. */
+:root {
+  --night: #141a36; --night-2: #1d2550; --ink: #1d2550; --cream: #fbf3dc; --cream-2: #f1e5c3; --cream-3: #e2d3a8;
+  --gold: #f6c43f; --text: #3b3f5c; --muted: #6b6a7f; --en: #1f3f8f; --tr: #c22b3b; --go: #4fc449; --go-dark: #2f8a2a;
+  --on-night: #e9ecff; --on-night-muted: #aab2dd;
+  --display: "Baloo 2", "Nunito", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --body: "Nunito", system-ui, sans-serif;
+  color-scheme: dark;
+}
+body {
+  margin: 0; background: var(--night); color: var(--on-night); font-family: var(--body);
+  background-image: radial-gradient(circle at 15% 0%, #2a3d74 0, transparent 50%), radial-gradient(circle at 100% 100%, #23306a 0, transparent 45%);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 22px 40px;
+}
+.wrap { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+header { display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { align-self: flex-start; font: 900 11.5px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); background: var(--gold); padding: 6px 10px; border-radius: 8px; }
+h1 { margin: 0; font: 800 clamp(30px, 5vw, 46px)/1.02 var(--display); text-wrap: balance; color: #fff; }
+.lede { margin: 0; max-width: 68ch; font: 700 15.5px/1.5 var(--body); color: var(--on-night-muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.seg { display: flex; flex-wrap: wrap; gap: 4px; background: var(--night-2); border-radius: 14px; padding: 4px; box-shadow: inset 0 0 0 2px #2c3870; }
+.seg button, .again { border: 0; border-radius: 10px; padding: 8px 12px; cursor: pointer; background: transparent; color: var(--on-night-muted); font: 800 14px/1 var(--display); }
+.seg button[aria-pressed="true"] { background: var(--cream); color: var(--ink); }
+.again { background: var(--gold); color: var(--ink); }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr)); gap: 18px; align-items: start; }
+.col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.col h2 { margin: 0; display: flex; align-items: center; gap: 9px; font: 800 22px/1.1 var(--display); color: #fff; }
+.col h2 b { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--gold); color: var(--ink); font-size: 19px; }
+.col .about { margin: 0; font: 700 13.5px/1.45 var(--body); color: var(--on-night-muted); }
+.card { background: var(--cream); color: var(--ink); border-radius: 22px; padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 9px; box-shadow: 0 0 0 4px var(--ink), 0 0 0 7px var(--gold), 0 14px 30px rgba(0,0,0,.4); min-width: 0; }
+.card-head { display: flex; justify-content: space-between; align-items: center; }
+.card-head .tag { font: 900 10px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: #fff; background: var(--ink); padding: 6px 9px; border-radius: 8px; }
+.card-head .steps { font: 800 12px/1 var(--body); color: var(--muted); }
+.station { position: relative; height: clamp(170px, 30vw, 200px); border-radius: 16px; overflow: hidden; background: radial-gradient(ellipse at 50% 35%, #3b3460, #191530 75%); box-shadow: inset 0 0 0 2px rgba(0,0,0,.25); touch-action: none; }
+.station canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.station.drop-on { box-shadow: inset 0 0 0 3px rgba(246,196,63,.7); }
+.station.drop-over { box-shadow: inset 0 0 0 4px var(--gold), 0 0 16px rgba(246,196,63,.8); }
+.labels { position: absolute; inset: 0; pointer-events: none; }
+.lbl { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.05; overflow-wrap: normal; word-break: keep-all; transition: opacity .25s ease; }
+.ask { margin: 0; font: 700 12.5px/1.3 var(--body); color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; min-height: 44px; }
+.chip { border: 0; cursor: pointer; font: 800 16px/1.1 var(--display); border-radius: 11px; padding: 9px 12px; touch-action: none; }
+.chip:disabled { visibility: hidden; }
+.chip.shake { animation: shake .36s ease; }
+@keyframes shake { 20%, 60% { transform: translateX(-5px) rotate(-3deg); } 40%, 80% { transform: translateX(5px) rotate(3deg); } }
+.chip.lifted { visibility: hidden; }
+.drag-ghost { position: fixed !important; z-index: 40; margin: 0; pointer-events: none; transform: rotate(-3deg) scale(1.06); box-shadow: 0 12px 24px rgba(0,0,0,.35) !important; }
+.hint { margin: 0; min-height: 16px; font: 800 13px/1.3 var(--body); color: #b3402f; }
+.done { display: flex; flex-direction: column; gap: 5px; padding: 10px 11px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 2px #c8e8b8; }
+.done[hidden] { display: none; }
+.done .en { font: 800 17px/1.25 var(--display); color: var(--en); }
+.done .tr { font: 800 14px/1.3 var(--body); color: var(--tr); }
+.done .tr i { font-style: normal; font: 900 8.5px/1 var(--body); letter-spacing: .08em; color: #fff; background: var(--tr); padding: 2px 4px; border-radius: 5px; margin-right: 6px; vertical-align: 2px; }
+.pros { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; font: 700 13px/1.4 var(--body); color: var(--on-night-muted); }
+.pros li { display: flex; gap: 8px; }
+.pros li::before { content: ""; width: 7px; height: 7px; margin-top: 6px; flex: none; border-radius: 50%; background: var(--gold); }
+.pros b { color: #fff; }
+
+/* 1 · Rune Vault: runes on a stone door */
+.vault .chip { color: #dff9f4; background: linear-gradient(#3c4a6c, #2a3452); box-shadow: inset 0 -4px 0 #1b2238, 0 0 0 2px #4fd8c8, 0 0 10px rgba(79,216,200,.35); }
+.vault .lbl.rune { color: #e6fffb; font: 800 13px/1.05 var(--display); text-shadow: 0 0 6px rgba(79,216,200,.9), 0 1px 0 #000; }
+.vault .lbl.role { color: rgba(220,230,255,.45); font: 900 8.5px/1 var(--body); letter-spacing: .12em; }
+/* Runes you press or spin, and the stone band for the sentence */
+.station.st-press { height: clamp(250px, 46vw, 290px); }
+.station.st-dial { height: clamp(290px, 54vw, 330px); }
+.lbl.pick { pointer-events: auto; cursor: pointer; }
+.lbl.pick.used { color: rgba(230,255,250,.55); text-shadow: 0 0 8px rgba(79,216,200,1); }
+.lbl.pick.gone { opacity: 0 !important; pointer-events: none; }
+.lbl.pick.bad { animation: bad .4s ease; }
+@keyframes bad { 25%, 75% { color: #ffb0a0; text-shadow: 0 0 8px #ff3a3a; } }
+.band { position: absolute; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 3px 8px; padding: 3px 8px; box-sizing: border-box; pointer-events: none; transition: opacity .3s ease; }
+.bslot { position: relative; display: inline-flex; flex-direction: column; align-items: center; min-width: 38px; }
+.bslot small { font: 900 7.5px/1 var(--body); letter-spacing: .1em; color: rgba(200,210,240,.5); }
+.bslot b { font: 800 14px/1.1 var(--display); color: #e6fffb; min-height: 14px; border-bottom: 2px dashed rgba(200,210,240,.35); min-width: 34px; text-align: center; }
+.bslot.on small { color: rgba(127,245,230,.75); }
+.bslot.on b { border-bottom-color: transparent; text-shadow: 0 0 8px rgba(79,216,200,.9); animation: trIn .4s ease; }
+@keyframes trIn { from { opacity: 0; transform: translateY(4px); } }
+/* 2 · Magic Scroll: ink on parchment */
+.scroll .chip { color: #2a2a5a; background: linear-gradient(#fbf1d8, #ecdcb4); box-shadow: inset 0 -4px 0 #cdb784, 0 0 0 2px #b9a06a; font-family: "Baloo 2", serif; }
+.scroll .page { position: absolute; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 4px 6px; padding: 6px 10px; box-sizing: border-box; pointer-events: none; transition: opacity .3s ease; }
+.scroll .w { position: relative; font: 800 17px/1.15 var(--display); color: #23235e; }
+.scroll .w.ph { min-width: 46px; height: 20px; border-bottom: 2px dashed rgba(60,50,30,.35); }
+.scroll .w.ph small { position: absolute; left: 0; right: 0; top: -2px; text-align: center; font: 900 8px/1 var(--body); letter-spacing: .1em; color: rgba(60,50,30,.45); }
+.scroll .w.ink { text-shadow: 0 0 8px rgba(120,140,255,.6); }
+.scroll .w.ink.glow { color: #7a4a00; text-shadow: 0 0 10px rgba(255,200,60,.95); }
+.scroll .blot { position: absolute; width: 40px; height: 40px; pointer-events: none; animation: blot 1s ease forwards; }
+@keyframes blot { 0% { transform: scale(.2); opacity: 1; } 30% { transform: scale(1.1); } 100% { transform: scale(1); opacity: 0; } }
+/* 3 · Stepping Stones: words on river stones */
+.stones .chip { color: #1f2a33; background: linear-gradient(#dfe3e2, #b9bfbd); box-shadow: inset 0 -4px 0 #8f9794, 0 0 0 2px #7f8885; border-radius: 22px; }
+.stones .lbl.st { color: #1b2228; font: 800 14px/1.05 var(--display); text-shadow: 0 1px 0 rgba(255,255,255,.6); }
+.stones .lbl.role { color: rgba(230,245,255,.75); font: 900 8.5px/1 var(--body); letter-spacing: .12em; }
+
+.choose { background: var(--cream); color: var(--text); border-radius: 20px; padding: 16px 18px; box-shadow: 0 0 0 5px var(--ink); font: 700 14.5px/1.5 var(--body); }
+.choose p { margin: 0; max-width: 74ch; }
+.choose b { color: var(--ink); }
+#fx { position: fixed; inset: 0; pointer-events: none; z-index: 30; width: 100%; height: 100%; }
+@media (prefers-reduced-motion: reduce) { .chip.shake, .scroll .blot { animation: none; } }
+</style>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Word Rescue · Rune Vault</span>
+    <h1>Three ways to play the Rune Vault</h1>
+    <p class="lede">Same vault, three different actions. Every card is playable: build the sentence, try a wrong rune, and finish it to open the vault. Only the real blocks of the sentence are shown, with no extra or wrong-form ones. Use the switch to try a short, a medium and a long sentence.</p>
+  </header>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Sentence length">
+      <button data-len="short">Short · 3 blocks</button><button data-len="medium" aria-pressed="true">Medium · 5 blocks</button><button data-len="long">Long · 7 blocks</button>
+    </div>
+    <button class="again" id="again">Start again</button>
+  </div>
+  <section class="cards">
+    <div class="col">
+      <h2><b>1</b>Slot In</h2>
+      <p class="about">Rune stones wait in a tray under the door. Tap one, or drag it up, and it flies into the next socket.</p>
+      <div class="card vault" id="card-slot"></div>
+      <ul class="pros"><li><span><b>Action:</b> tap or drag, as on today's cards.</span></li><li><span><b>Good for:</b> the easiest to learn; the sentence builds in rows on the door.</span></li></ul>
+    </div>
+    <div class="col">
+      <h2><b>2</b>Press &amp; Trace</h2>
+      <p class="about">The runes are already set into the door, mixed up. Press them in English order, or slide your finger across them in one stroke. The sentence appears on the stone band above.</p>
+      <div class="card vault" id="card-press"></div>
+      <ul class="pros"><li><span><b>Action:</b> press, or trace a glowing path from rune to rune.</span></li><li><span><b>Good for:</b> everything happens inside the 3D door, so the scene can be bigger.</span></li></ul>
+    </div>
+    <div class="col">
+      <h2><b>3</b>Turn the Dial</h2>
+      <p class="about">The runes sit round a combination dial. Spin it with your finger, or tap a rune, to bring it to the gold pointer. The right rune flies up into the band.</p>
+      <div class="card vault" id="card-dial"></div>
+      <ul class="pros"><li><span><b>Action:</b> spin and stop, like a real safe.</span></li><li><span><b>Good for:</b> the most game-like; a little slower with long sentences.</span></li></ul>
+    </div>
+  </section>
+  <section class="choose"><p><b>Which one?</b> Reply with Slot In, Press &amp; Trace or Turn the Dial, or a mix, for example “Press &amp; Trace, but the sentence builds in sockets like Slot In”.</p></section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+  const T = window.THREE, $ = (id) => document.getElementById(id);
+  const SENTS = {
+    short: { blocks: [['WHO', 'she'], ['DOES', 'plays'], ['WHAT', 'tennis']], alts: [[0, 1, 2]], end: '.', tr: 'O tenis oynar.' },
+    medium: { blocks: [['WHEN', 'on Mondays'], ['WHO', 'our class'], ['DOES', 'reads'], ['WHAT', 'English books'], ['WHERE', 'in the library']], alts: [[1, 2, 3, 4, 0], [0, 1, 2, 3, 4]], end: '.', tr: 'Sınıfımız pazartesileri kütüphanede İngilizce kitaplar okur.' },
+    long: { blocks: [['WHEN', 'yesterday evening'], ['WHO', 'my grandmother'], ['HOW', 'slowly'], ['DOES', 'told'], ['TO WHOM', 'us'], ['WHAT', 'an old story'], ['ABOUT', 'about a brave fox']], alts: [[0, 1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5, 6, 0]], end: '.', tr: 'Dün akşam büyükannem bize cesur bir tilki hakkında eski bir hikâyeyi yavaşça anlattı.' }
+  };
+  let LEN = 'medium';
+  const cap = (s) => s[0].toUpperCase() + s.slice(1);
+  const norm = (s) => s.toLowerCase();
+  const C = (hex) => new T.Color(hex).convertSRGBToLinear();
+  const mat = (hex, o) => new T.MeshStandardMaterial(Object.assign({ color: C(hex), flatShading: true, roughness: 0.85, metalness: 0 }, o || {}));
+  const box = (w, h, d, m) => new T.Mesh(new T.BoxGeometry(w, h, d), m);
+  const ease = (t) => 1 - Math.pow(1 - t, 3);
+  const backOut = (t) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+  const rand = (a, b) => a + Math.random() * (b - a);
+
+  /* ---------- FX: sparks and puffs over the page ---------- */
+  const fx = $('fx'), fctx = fx.getContext('2d'); let FW = 0, FH = 0, dpr = 1, parts = [], frun = false, flast = 0;
+  function fresize() { dpr = Math.min(devicePixelRatio || 1, 2); FW = innerWidth; FH = innerHeight; fx.width = FW * dpr; fx.height = FH * dpr; }
+  fresize(); addEventListener('resize', fresize);
+  function ftick(now) { const dt = Math.min(0.05, (now - flast) / 1000); flast = now; fctx.setTransform(dpr, 0, 0, dpr, 0, 0); fctx.clearRect(0, 0, FW, FH); parts = parts.filter(p => (p.t += dt) < p.life); parts.forEach(p => { fctx.save(); p.draw(p.t / p.life, dt); fctx.restore(); }); if (parts.length) requestAnimationFrame(ftick); else frun = false; }
+  const add = (p) => { p.t = 0; parts.push(p); if (!frun) { frun = true; flast = performance.now(); requestAnimationFrame(ftick); } };
+  function sparks(x, y, col, n, sp) { for (let i = 0; i < n; i++) { const a = rand(0, 6.28), v = rand(0.4, 1) * (sp || 220); let px = x, py = y, vx = Math.cos(a) * v, vy = Math.sin(a) * v - 60; add({ life: rand(0.4, 0.8), draw(k, dt) { vy += 420 * dt; px += vx * dt; py += vy * dt; fctx.globalCompositeOperation = 'lighter'; fctx.globalAlpha = 1 - k; const g = fctx.createRadialGradient(px, py, 0, px, py, 7); g.addColorStop(0, '#fff'); g.addColorStop(0.3, col); g.addColorStop(1, 'rgba(0,0,0,0)'); fctx.fillStyle = g; fctx.beginPath(); fctx.arc(px, py, 7, 0, 7); fctx.fill(); } }); } }
+  function beam(x, y) { let py = y; add({ life: 0.9, draw(k, dt) { py = y - k * (y + 80); fctx.globalCompositeOperation = 'lighter'; const g = fctx.createRadialGradient(x, py, 0, x, py, 26); g.addColorStop(0, '#fff'); g.addColorStop(0.3, 'rgba(160,140,255,.9)'); g.addColorStop(1, 'rgba(0,0,0,0)'); fctx.fillStyle = g; fctx.beginPath(); fctx.arc(x, py, 26, 0, 7); fctx.fill(); if (Math.random() < 0.6) sparks(x + rand(-8, 8), py + 10, 'rgba(180,160,255,.9)', 1, 60); } }); }
+
+  /* ---------- A small 3D stage inside a card ---------- */
+  function Stage(host, fov, pos, look) {
+    const canvas = document.createElement('canvas'); host.prepend(canvas);
+    const r = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    r.outputEncoding = T.sRGBEncoding; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.15; r.setClearColor(0, 0);
+    const scene = new T.Scene(), cam = new T.PerspectiveCamera(fov, 2, 0.1, 100); cam.position.set(...pos); cam.lookAt(...look);
+    scene.add(new T.HemisphereLight(C(0xdfe8ff), C(0x2a2030), 0.75));
+    const key = new T.DirectionalLight(C(0xfff0d8), 1.1); key.position.set(-4, 7, 8); scene.add(key);
+    const st = { scene, cam, r, canvas, host, w: 0, h: 0, tweens: [], tick: null, labels: [], dispose() { cancelAnimationFrame(st.raf); r.dispose(); canvas.remove(); } };
+    st.size = () => { st.w = host.clientWidth; st.h = host.clientHeight; r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); r.setSize(st.w, st.h, false); cam.aspect = st.w / st.h; cam.updateProjectionMatrix(); };
+    st.px = (v) => { const p = v.clone().project(cam); return { x: (p.x * 0.5 + 0.5) * st.w, y: (-p.y * 0.5 + 0.5) * st.h }; };
+    st.page = (v) => { const b = host.getBoundingClientRect(), p = st.px(v); return [b.left + p.x, b.top + p.y]; };
+    st.tween = (dur, fn, done, delay) => st.tweens.push({ t: -(delay || 0), dur, fn, done });
+    // A label that follows a point in the scene, with a width given in scene units.
+    st.label = (cls, text, obj, wUnits, hUnits, offset) => {
+      const el = document.createElement('div'); el.className = 'lbl ' + cls; el.textContent = text; host.querySelector('.labels').appendChild(el);
+      const L = { el, obj, wUnits, hUnits, offset: offset || new T.Vector3(), fit: true }; st.labels.push(L); return L;
+    };
+    const tmp = new T.Vector3();
+    let last = performance.now();
+    const frame = (now) => {
+      st.raf = requestAnimationFrame(frame);
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      for (let i = st.tweens.length - 1; i >= 0; i--) { const tw = st.tweens[i]; tw.t += dt; if (tw.t < 0) continue; const k = Math.min(1, tw.t / tw.dur); tw.fn(k); if (k >= 1) { st.tweens.splice(i, 1); if (tw.done) tw.done(); } }
+      if (st.tick) st.tick(dt, now / 1000);
+      scene.updateMatrixWorld();
+      st.labels.forEach(L => {
+        L.obj.getWorldPosition(tmp); tmp.add(L.offset);
+        const c = st.px(tmp), a = st.px(tmp.clone().add(new T.Vector3(-L.wUnits / 2, 0, 0))), b = st.px(tmp.clone().add(new T.Vector3(L.wUnits / 2, 0, 0)));
+        const hh = L.hUnits ? Math.abs(st.px(tmp.clone().add(new T.Vector3(0, L.hUnits / 2, 0))).y - st.px(tmp.clone().add(new T.Vector3(0, -L.hUnits / 2, 0))).y) : null;
+        L.el.style.left = c.x + 'px'; L.el.style.top = c.y + 'px'; L.el.style.width = Math.abs(b.x - a.x) + 'px'; if (hh) L.el.style.height = hh + 'px';
+        if (L.fit && Math.abs(b.x - a.x) > 10) { L.fit = false; fitLabel(L); }
+      });
+      r.render(scene, cam);
+    };
+    // Shrink the text until whole words fit, in at most two lines (or the label's height).
+    function fitLabel(L) {
+      const el = L.el; el.style.fontSize = ''; let fs = parseFloat(getComputedStyle(el).fontSize);
+      const maxH = () => L.hUnits ? el.clientHeight + 1 : fs * 1.08 * 2 + 2;
+      while (fs > 8.5 && (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > maxH())) { fs -= 0.5; el.style.fontSize = fs + 'px'; }
+    }
+    st.refit = () => st.labels.forEach(L => { L.fit = true; });
+    st.start = () => { st.size(); st.raf = requestAnimationFrame(frame); };
+    return st;
+  }
+  function torch(scene, x, y, z) {
+    const g = new T.Group(); g.position.set(x, y, z); scene.add(g);
+    g.add(box(0.12, 0.5, 0.12, mat(0x5a3a22)));
+    const f = new T.Mesh(new T.ConeGeometry(0.13, 0.32, 6), new T.MeshBasicMaterial({ color: C(0xffb347) })); f.position.y = 0.38; g.add(f);
+    const l = new T.PointLight(C(0xff9a40), 1.2, 6, 2); l.position.y = 0.5; g.add(l);
+    return { f, l, seed: Math.random() * 6 };
+  }
+  const flicker = (ts, t) => ts.forEach(tc => { const f = 0.85 + Math.sin(t * 11 + tc.seed) * 0.12 + Math.random() * 0.05; tc.f.scale.setScalar(f); tc.l.intensity = 1.1 * f; });
+  function explorer() {
+    const g = new T.Group(), skin = mat(0xf4c6a0), tunic = mat(0x2f9c95), pants = mat(0x2d3a66), hat = mat(0xc9a26b);
+    const legs = [-0.09, 0.09].map(x => { const l = box(0.12, 0.3, 0.14, pants); l.position.set(x, 0.15, 0); g.add(l); return l; });
+    const body = new T.Mesh(new T.CylinderGeometry(0.19, 0.23, 0.42, 7), tunic); body.position.y = 0.5; g.add(body);
+    const scarf = new T.Mesh(new T.CylinderGeometry(0.2, 0.22, 0.08, 7), mat(0xf08a3c)); scarf.position.y = 0.72; g.add(scarf);
+    const head = new T.Mesh(new T.IcosahedronGeometry(0.27, 1), skin); head.position.y = 0.95; g.add(head);
+    const brim = new T.Mesh(new T.CylinderGeometry(0.42, 0.42, 0.04, 10), hat); brim.position.y = 1.13; g.add(brim);
+    const crown = new T.Mesh(new T.CylinderGeometry(0.22, 0.26, 0.2, 10), hat); crown.position.y = 1.24; g.add(crown);
+    [-0.09, 0.09].forEach(x => { const e = new T.Mesh(new T.SphereGeometry(0.035, 8, 6), new T.MeshBasicMaterial({ color: 0x1a1420 })); e.position.set(x, 0.98, 0.25); g.add(e); });
+    const arms = [-1, 1].map(s => { const a = new T.Group(); a.position.set(s * 0.24, 0.66, 0); g.add(a); const m = box(0.09, 0.3, 0.09, tunic); m.position.y = -0.14; a.add(m); return a; });
+    return { g, legs, arms };
+  }
+
+  /* ---------- The vault door, shared by all three ---------- */
+  // Wall, torches, treasure light behind, the door with rivets and a seal; and the stone band for the sentence (versions 2 and 3).
+  function vaultRoom(st, opts) {
+    const { scene } = st;
+    const wallM = [mat(0x4b4565), mat(0x423d5a), mat(0x55506f)];
+    for (let row = 0, y = -3.4; y < 4.2; row++, y += 0.55) for (let x = -8 + (row % 2) * 0.5; x < 8; x += 1) { const b = box(0.96, 0.5, 0.4, wallM[((row + Math.round(x)) % 3 + 3) % 3]); b.position.set(x + 0.5, y, -0.6); scene.add(b); }
+    const torches = [torch(scene, -4.75, 0.6, -0.1), torch(scene, 4.75, 0.6, -0.1)];
+    const DW = opts.w || 8.4, DH = opts.h || 4.7;
+    const gc = document.createElement('canvas'); gc.width = gc.height = 256; const gx = gc.getContext('2d'), gr = gx.createRadialGradient(128, 150, 10, 128, 150, 170);
+    gr.addColorStop(0, '#fffbe6'); gr.addColorStop(0.35, '#ffd86a'); gr.addColorStop(0.8, '#c86a12'); gr.addColorStop(1, '#3a1a08'); gx.fillStyle = gr; gx.fillRect(0, 0, 256, 256);
+    const gt = new T.CanvasTexture(gc); gt.encoding = T.sRGBEncoding;
+    const glow = new T.Mesh(new T.PlaneGeometry(DW - 0.4, DH - 0.2), new T.MeshBasicMaterial({ map: gt })); glow.position.set(0, -0.1, -0.35); scene.add(glow);
+    const goldM = mat(0xf5c542, { metalness: 0.7, roughness: 0.3, emissive: C(0x6a4a00), emissiveIntensity: 0.5 });
+    for (let i = 0; i < 40; i++) { const c = new T.Mesh(new T.CylinderGeometry(0.16, 0.16, 0.05, 10), goldM); c.position.set(rand(-3.2, 3.2), -DH / 2 + 0.3 + Math.abs(rand(-1, 1)) * rand(0, 0.9), rand(-0.3, -0.15)); c.rotation.set(rand(0, 3), rand(0, 3), rand(0, 3)); scene.add(c); }
+    [[-1.6, -DH / 2 + 1, 0x5ec8ff], [1.4, -DH / 2 + 0.8, 0x86e45c], [0.2, -DH / 2 + 1.2, 0xff7a2a]].forEach(([x, y, col]) => { const g = new T.Mesh(new T.OctahedronGeometry(0.32, 0), mat(col, { metalness: 0.3, roughness: 0.1, emissive: C(col), emissiveIntensity: 0.4 })); g.position.set(x, y, -0.2); scene.add(g); });
+    const door = new T.Group(); scene.add(door);
+    door.add(box(DW, DH, 0.3, mat(0x5d5a74, { metalness: 0.3, roughness: 0.6 })));
+    const panel = box(DW - 0.5, DH - 0.5, 0.2, mat(0x76718f, { metalness: 0.35, roughness: 0.5 })); panel.position.z = 0.12; door.add(panel);
+    for (let i = 0; i < 18; i++) { const x = -DW / 2 + 0.4 + (i / 17) * (DW - 0.8); [DH / 2 - 0.25, -DH / 2 + 0.25].forEach(y => { const rv = new T.Mesh(new T.SphereGeometry(0.07, 8, 6), mat(0xb8b2cc, { metalness: 0.7, roughness: 0.3 })); rv.position.set(x, y, 0.2); door.add(rv); }); }
+    const sealM = new T.MeshStandardMaterial({ color: C(0x2a3346), emissive: C(0x4fd8c8), emissiveIntensity: 0, metalness: 0.5, roughness: 0.4 });
+    const seal = new T.Mesh(new T.TorusGeometry(0.2, 0.06, 8, 24), sealM); seal.position.set(0, DH / 2 - 0.25, 0.32); door.add(seal);
+    // The stone band across the top, where the sentence appears
+    let band = null;
+    if (opts.band) {
+      const bh = opts.bandH || 1.0, by = DH / 2 - 0.45 - bh / 2;
+      const lintel = box(DW - 0.9, bh, 0.16, mat(0x3a3650)); lintel.position.set(0, by, 0.26); door.add(lintel);
+      const el = document.createElement('div'); el.className = 'band'; st.host.querySelector('.labels').appendChild(el);
+      band = { el, y: by, h: bh, w: DW - 1.0 };
+      band.layout = () => {
+        const p = new T.Vector3(); door.getWorldPosition(p);
+        const a = st.px(new T.Vector3(-band.w / 2, by + bh / 2, 0.34).add(p)), b = st.px(new T.Vector3(band.w / 2, by - bh / 2, 0.34).add(p));
+        Object.assign(el.style, { left: a.x + 'px', top: a.y + 'px', width: (b.x - a.x) + 'px', height: (b.y - a.y) + 'px' });
+      };
+      band.slots = (roles) => { el.innerHTML = ''; return roles.map(r => { const s = document.createElement('span'); s.className = 'bslot'; s.innerHTML = '<small></small><b></b>'; s.querySelector('small').textContent = r; el.appendChild(s); return s; }); };
+      band.fill = (slot, text) => { slot.classList.add('on'); const b = slot.querySelector('b'); b.textContent = text; };
+    }
+    const room = {
+      door, sealM, seal, band, torches,
+      progress(k) { sealM.emissiveIntensity = 1.4 * k; },
+      open() {
+        sealM.emissiveIntensity = 2.5;
+        st.tween(0.4, (k) => { seal.rotation.z = k * Math.PI * 2; });
+        st.tween(1.1, (k) => { door.position.y = (DH + 0.6) * ease(k); }, null, 0.45);
+        st.tween(0.6, (k) => { const o = String(1 - k); st.labels.forEach(L => { L.el.style.opacity = o; }); if (band) band.el.style.opacity = o; }, null, 0.6);
+        setTimeout(() => { const p = st.page(new T.Vector3(0, -0.3, 0)); sparks(p[0], p[1], 'rgba(255,224,140,.95)', 26, 260); }, 900);
+      },
+      tick(dt, t) { flicker(torches, t); if (band) band.layout(); }
+    };
+    return room;
+  }
+  // A rune stone: a slab with a glowing edge
+  function runeStone(w, h, hot) {
+    const g = new T.Group();
+    const stone = box(w, h, 0.22, mat(hot ? 0x6a3040 : 0x34405e, { emissive: C(hot ? 0xff3a3a : 0x1fd6c0), emissiveIntensity: hot ? 0.4 : 0.12, metalness: 0.2, roughness: 0.6 })); g.add(stone);
+    const edge = new T.LineSegments(new T.EdgesGeometry(stone.geometry), new T.LineBasicMaterial({ color: C(hot ? 0xff8a7a : 0x7ff5e6), transparent: true })); g.add(edge);
+    g.userData = { stone, edge }; return g;
+  }
+  const flash = (g, k) => { g.userData.stone.material.emissiveIntensity = k; };
+
+  /* ---------- Version 1 · Slot In: a tray of runes, sockets on the door ---------- */
+  function slotIn(st, S, order, ctx) {
+    const room = vaultRoom(st, {}), { door } = room, n = S.blocks.length;
+    const rows = n <= 3 ? 1 : n <= 6 ? 2 : 3, cols = Math.ceil(n / rows);
+    const sw = Math.min(2.5, 7.2 / cols - 0.18), sh = rows === 3 ? 0.98 : 1.18, top = rows === 1 ? 0 : rows === 2 ? 0.66 : 1.15;
+    const sockets = [];
+    for (let i = 0; i < n; i++) {
+      const rr = Math.floor(i / cols), cc = i % cols, inRow = Math.min(cols, n - rr * cols);
+      const x = (cc - (inRow - 1) / 2) * (sw + 0.18), y = top - rr * (sh + 0.16) - 0.12;
+      const s = box(sw, sh, 0.08, mat(0x24222f)); s.position.set(x, y, 0.24); door.add(s);
+      const anchor = new T.Object3D(); anchor.position.set(x, y, 0.4); door.add(anchor);
+      sockets.push({ x, y, role: st.label('role', S.blocks[order[i]][0], anchor, sw, sh) });
+    }
+    let built = 0;
+    st.tick = (dt, t) => room.tick(dt, t);
+    return {
+      tray: true,
+      place(text) {
+        const s = sockets[built++]; s.role.el.style.opacity = 0;
+        const tile = runeStone(sw * 0.94, sh * 0.86); door.add(tile); tile.position.set(s.x, s.y - 2.6, 1.6);
+        const lbl = st.label('rune', text, tile, sw * 0.9, sh * 0.8, new T.Vector3(0, 0, 0.14)); lbl.el.style.opacity = 0;
+        st.tween(0.42, (k) => { const e = backOut(k); tile.position.set(s.x, s.y - 2.6 * (1 - e), 1.6 * (1 - ease(k)) + 0.33); lbl.el.style.opacity = Math.min(1, k * 2); }, () => {
+          const p = st.page(new T.Vector3(s.x, s.y, 0.5)); sparks(p[0], p[1], 'rgba(79,216,200,.95)', 10, 140);
+          flash(tile, 0.6); st.tween(0.5, (k) => flash(tile, 0.6 - 0.45 * k)); room.progress(built / n);
+        });
+      },
+      wrong() {
+        const s = sockets[built], tile = runeStone(sw * 0.94, sh * 0.86, true); door.add(tile); tile.position.set(s.x, s.y - 2.6, 1.6);
+        st.tween(0.3, (k) => { tile.position.set(s.x, s.y - 2.6 * (1 - ease(k)), 1.6 - ease(k) * 0.9); }, () => {
+          const p = st.page(new T.Vector3(s.x, s.y, 0.8)); sparks(p[0], p[1], 'rgba(255,90,70,.95)', 12, 180);
+          st.tween(0.7, (k) => { tile.position.y = s.y - 4 * k * k; tile.rotation.z = k * 1.4; tile.position.z = 0.7 + k; }, () => door.remove(tile));
+        });
+      },
+      finish: () => room.open()
+    };
+  }
+
+  /* ---------- Version 2 · Press & Trace: runes set in the door, pressed in order ---------- */
+  function pressTrace(st, S, order, ctx) {
+    const n = S.blocks.length, room = vaultRoom(st, { band: true, bandH: n > 5 ? 1.25 : 1.0 }), { door, band } = room;
+    const slots = band.slots(order.map(bi => S.blocks[bi][0]));
+    // Runes scattered in a loose grid below the band, in a shuffled order
+    const cols = n <= 3 ? 3 : n <= 4 ? 2 : n <= 6 ? 3 : 4, rows = Math.ceil(n / cols);
+    const areaTop = band.y - band.h / 2 - 0.3, areaBot = -4.7 / 2 + 0.45, rh = (areaTop - areaBot) / rows;
+    const rw = Math.min(2.4, 7.0 / cols - 0.25), rhh = Math.min(0.95, rh - 0.2);
+    const cells = []; for (let i = 0; i < n; i++) cells.push(i);
+    const shuffled = cells.map(c => [Math.random(), c]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+    const runes = shuffled.map((bi, k) => {
+      const rr = Math.floor(k / cols), cc = k % cols, inRow = Math.min(cols, n - rr * cols);
+      const x = (cc - (inRow - 1) / 2) * (rw + 0.3) + rand(-0.12, 0.12), y = areaTop - rh * (rr + 0.5) + rand(-0.08, 0.08);
+      const g = runeStone(rw, rhh); g.position.set(x, y, 0.34); g.rotation.z = rand(-0.06, 0.06); door.add(g);
+      const L = st.label('rune pick', S.blocks[bi][1], g, rw * 0.92, rhh * 0.85, new T.Vector3(0, 0, 0.13));
+      L.el.dataset.k = String(k);
+      return { bi, g, L, used: false };
+    });
+    const lines = [];
+    let last = null, built = 0;
+    function link(a, b) {
+      const p1 = a.g.position.clone(), p2 = b.g.position.clone(), len = p1.distanceTo(p2);
+      const m = new T.Mesh(new T.CylinderGeometry(0.05, 0.05, 1, 8), new T.MeshBasicMaterial({ color: C(0x7ff5e6), transparent: true, opacity: 0.9 }));
+      m.position.copy(p1).add(p2).multiplyScalar(0.5); m.position.z = 0.48; m.rotation.z = Math.atan2(p2.y - p1.y, p2.x - p1.x) - Math.PI / 2; m.scale.y = 0.001; door.add(m); lines.push(m);
+      st.tween(0.25, (k) => { m.scale.y = Math.max(0.001, len * k); });
+    }
+    // Pick by tapping a rune, or by sliding a finger across the runes in order.
+    let tracing = false, tried = new Set();
+    const pickAt = (e) => { const el = document.elementFromPoint(e.clientX, e.clientY); const lbl = el && el.closest && el.closest('.lbl.pick'); if (!lbl) return; const k = +lbl.dataset.k; if (tried.has(k) || runes[k].used) return; tried.add(k); const ok = ctx.pick(runes[k].bi, runes[k]); if (!ok) tracing = false; };
+    st.host.addEventListener('pointerdown', (e) => { tracing = true; tried = new Set(); try { st.host.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ } pickAt(e); });
+    st.host.addEventListener('pointermove', (e) => { if (tracing) pickAt(e); });
+    ['pointerup', 'pointercancel'].forEach(ev => st.host.addEventListener(ev, () => { tracing = false; }));
+    st.tick = (dt, t) => { room.tick(dt, t); lines.forEach((l, i) => { l.material.opacity = 0.65 + Math.sin(t * 5 - i) * 0.25; }); };
+    return {
+      tray: false,
+      place(text, r) {
+        r.used = true; r.L.el.classList.add('used');
+        st.tween(0.25, (k) => { r.g.position.z = 0.34 - 0.16 * k; flash(r.g, 0.12 + 0.9 * k); });
+        const p = st.page(r.g.position.clone().add(door.position)); sparks(p[0], p[1], 'rgba(79,216,200,.95)', 10, 140);
+        if (last) link(last, r); last = r;
+        band.fill(slots[built++], text); room.progress(built / n);
+      },
+      wrong(r) {
+        if (!r) return;
+        r.L.el.classList.remove('bad'); void r.L.el.offsetWidth; r.L.el.classList.add('bad');
+        const s = r.g.userData.stone.material; s.emissive = C(0xff3a3a); s.emissiveIntensity = 0.7;
+        st.tween(0.4, (k) => { r.g.position.x += Math.sin(k * 40) * 0.02; }, () => { s.emissive = C(0x1fd6c0); s.emissiveIntensity = 0.12; });
+        const p = st.page(r.g.position.clone().add(door.position)); sparks(p[0], p[1], 'rgba(255,90,70,.95)', 10, 160);
+      },
+      finish: () => room.open()
+    };
+  }
+
+  /* ---------- Version 3 · Turn the Dial: a combination dial of runes ---------- */
+  function dial(st, S, order, ctx) {
+    const n = S.blocks.length, room = vaultRoom(st, { band: true, bandH: n > 5 ? 1.25 : 1.0, h: 5.9 }), { door, band } = room;
+    const slots = band.slots(order.map(bi => S.blocks[bi][0]));
+    const R = 1.45, cy = band.y - band.h / 2 - R - 0.68;
+    // The dial: a heavy ring with notches, turning on the door
+    const dialG = new T.Group(); dialG.position.set(0, cy, 0.3); door.add(dialG);
+    const disc = new T.Mesh(new T.CylinderGeometry(R + 0.55, R + 0.55, 0.16, 40), mat(0x4a4660, { metalness: 0.5, roughness: 0.4 })); disc.rotation.x = Math.PI / 2; dialG.add(disc);
+    const rim = new T.Mesh(new T.TorusGeometry(R + 0.55, 0.08, 8, 48), mat(0xc9a26b, { metalness: 0.8, roughness: 0.3 })); rim.position.z = 0.08; dialG.add(rim);
+    const hub = new T.Mesh(new T.CylinderGeometry(0.42, 0.42, 0.3, 20), mat(0x2a2838, { metalness: 0.6, roughness: 0.3, emissive: C(0x1fd6c0), emissiveIntensity: 0.2 })); hub.rotation.x = Math.PI / 2; hub.position.z = 0.12; dialG.add(hub);
+    for (let i = 0; i < 36; i++) { const a = i / 36 * Math.PI * 2, nt = box(0.05, 0.18, 0.05, mat(0xd8d0e8)); nt.position.set(Math.cos(a) * (R + 0.42), Math.sin(a) * (R + 0.42), 0.12); nt.rotation.z = a - Math.PI / 2; dialG.add(nt); }
+    // The pointer at the top
+    const ptrM = new T.MeshStandardMaterial({ color: C(0xf6c43f), metalness: 0.6, roughness: 0.3, emissive: C(0x6a4a00), emissiveIntensity: 0.5 });
+    const ptr = new T.Mesh(new T.ConeGeometry(0.22, 0.4, 3), ptrM); ptr.rotation.z = Math.PI; ptr.position.set(0, cy + R + 0.78, 0.5); door.add(ptr);
+    // Runes round the dial, shuffled; labels stay upright
+    const shuffled = order.map((bi, i) => [Math.random(), bi]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+    const step = Math.PI * 2 / n;
+    const rw = Math.min(1.75, 2 * R * Math.sin(step / 2) * 0.95), rhh = n > 5 ? 0.52 : 0.6;
+    const runes = shuffled.map((bi, k) => {
+      const a = Math.PI / 2 - k * step, g = runeStone(rw, rhh); g.position.set(Math.cos(a) * R, Math.sin(a) * R, 0.18); dialG.add(g);
+      const L = st.label('rune pick', S.blocks[bi][1], g, rw * 1.05, rhh * 1.1, new T.Vector3(0, 0, 0.13)); L.el.dataset.k = String(k);
+      return { bi, g, L, used: false, k };
+    });
+    let angle = 0, target = 0, spinning = false, wob = 0;
+    const centrePx = () => { const p = new T.Vector3(); dialG.getWorldPosition(p); return st.px(p); };
+    // Bring rune k to the top, then check it.
+    function spinTo(k) {
+      if (spinning) return; spinning = true;
+      let goal = k * step; while (goal - angle > Math.PI) goal -= Math.PI * 2; while (angle - goal > Math.PI) goal += Math.PI * 2;
+      const from = angle;
+      st.tween(0.45, (t) => { angle = from + (goal - from) * backOut(t); }, () => { angle = goal; spinning = false; const r = runes.find(x => x.k === k); if (r && !r.used) ctx.pick(r.bi, r); });
+    }
+    const nearest = () => { let k = Math.round(angle / step) % n; if (k < 0) k += n; return k; };
+    let drag = null;
+    st.host.addEventListener('pointerdown', (e) => {
+      if (spinning) return;
+      const hr = st.host.getBoundingClientRect(), c = centrePx();
+      drag = { a0: Math.atan2(e.clientY - hr.top - c.y, e.clientX - hr.left - c.x), ang0: angle, moved: false, x: e.clientX, y: e.clientY, target: e.target };
+      try { st.host.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    });
+    st.host.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const hr = st.host.getBoundingClientRect(), c = centrePx(), a = Math.atan2(e.clientY - hr.top - c.y, e.clientX - hr.left - c.x);
+      if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 6) drag.moved = true;
+      if (drag.moved) { let d = a - drag.a0; if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; angle = drag.ang0 - d; }
+    });
+    st.host.addEventListener('pointerup', (e) => {
+      if (!drag) return; const d = drag; drag = null;
+      if (d.moved) { spinTo(nearest()); return; }
+      const lbl = d.target.closest && d.target.closest('.lbl.pick'); if (lbl) spinTo(+lbl.dataset.k);
+    });
+    st.host.addEventListener('pointercancel', () => { drag = null; });
+    st.tick = (dt, t) => {
+      room.tick(dt, t);
+      dialG.rotation.z = angle + (wob > 0 ? Math.sin(wob * 40) * 0.06 * wob : 0); if (wob > 0) wob -= dt;
+      runes.forEach(r => { r.g.rotation.z = -dialG.rotation.z; });   // the stones stay upright as the dial turns
+      ptrM.emissiveIntensity = 0.5 + Math.sin(t * 4) * 0.2;
+    };
+    return {
+      tray: false,
+      place(text, r) {
+        r.used = true; r.L.el.classList.add('gone');
+        const p = st.page(new T.Vector3(0, cy + R, 0.6).add(door.position)); sparks(p[0], p[1], 'rgba(79,216,200,.95)', 12, 150);
+        st.tween(0.35, (k) => { r.g.position.z = 0.18 + k * 1.2; r.g.scale.setScalar(1 - k * 0.8); }, () => { r.g.visible = false; });
+        band.fill(slots.find(s => !s.classList.contains('on')), text); room.progress(slots.filter(s => s.classList.contains('on')).length / n);
+      },
+      wrong(r) {
+        wob = 0.5; ptrM.emissive = C(0xff3030); setTimeout(() => { ptrM.emissive = C(0x6a4a00); }, 450);
+        if (r) { r.L.el.classList.remove('bad'); void r.L.el.offsetWidth; r.L.el.classList.add('bad'); }
+        const p = st.page(new T.Vector3(0, cy + R, 0.6).add(door.position)); sparks(p[0], p[1], 'rgba(255,90,70,.95)', 10, 160);
+      },
+      finish: () => room.open()
+    };
+  }
+
+  /* ---------- A playable card ---------- */
+  const KINDS = {
+    slot: { title: 'Slot in', ask: 'Tap or drag the runes into the door, in English order.', make: (host) => Stage(host, 32, [0, 0.2, 11.5], [0, 0, 0]), build: slotIn },
+    press: { title: 'Press & trace', ask: 'Press the runes in English order, or slide across them in one go.', make: (host) => Stage(host, 32, [0, 0.1, 12.4], [0, 0, 0]), build: pressTrace },
+    dial: { title: 'Turn the dial', ask: 'Spin the dial, or tap a rune, to bring it to the pointer.', make: (host) => Stage(host, 32, [0, 0, 14.4], [0, 0, 0]), build: dial }
+  };
+  const live = {};
+  function makeCard(kind) {
+    const root = $('card-' + kind), K = KINDS[kind], S = SENTS[LEN];
+    if (live[kind]) live[kind].st.dispose();
+    root.innerHTML = `<div class="card-head"><span class="tag">${K.title}</span><span class="steps">Steps used: <b class="used">0</b></span></div>
+      <div class="station st-${kind}"><div class="labels"></div></div>
+      <p class="ask">${K.ask}</p><div class="chips"></div><p class="hint" aria-live="polite"></p><div class="done" hidden><div class="en"></div><div class="tr"><i>TR</i><span></span></div></div>`;
+    const host = root.querySelector('.station'), st = K.make(host); st.start();
+    const state = { built: [], misses: 0, done: false };
+    const candidates = () => S.alts.filter(o => state.built.every((b, k) => o[k] === b));
+    const order = S.alts[0];
+    // Capital and end-mark hints on the words still to place
+    const decorate = (bi) => { const cands = candidates(); let t = S.blocks[bi][1]; if (!state.built.length && cands.some(o => o[0] === bi)) t = cap(t); if (cands.length && cands.every(o => o[o.length - 1] === bi)) t += S.end; return t; };
+    // pick(blockIndex, source) → true if right
+    const ctx = {
+      pick(bi, src) {
+        if (state.done) return false;
+        const pos = state.built.length, cands = candidates(), ok = cands.some(o => o[pos] === bi);
+        if (ok) {
+          state.built.push(bi);
+          let text = S.blocks[bi][1]; if (pos === 0) text = cap(text); if (pos === S.blocks.length - 1) text += S.end;
+          api.place(text, src); root.querySelector('.hint').textContent = ''; relabel();
+          if (state.built.length === S.blocks.length) {
+            state.done = true; setTimeout(() => api.finish(), 300);
+            const sentence = state.built.map((i, j) => (j ? S.blocks[i][1] : cap(S.blocks[i][1]))).join(' ') + S.end;
+            setTimeout(() => { const d = root.querySelector('.done'); d.hidden = false; d.querySelector('.en').textContent = sentence; typeOut(d.querySelector('.tr span'), S.tr); }, 1400);
+          }
+          return true;
+        }
+        state.misses++; root.querySelector('.used').textContent = state.misses;
+        api.wrong(src);
+        root.querySelector('.hint').textContent = `Next comes ${S.blocks[(cands[0] || S.alts[0])[pos]][0]}.`;
+        return false;
+      }
+    };
+    const api = K.build(st, S, order, ctx);
+    live[kind] = { st };
+    const relabel = () => {
+      st.labels.forEach(L => { if (L.el.dataset.k != null && !L.el.classList.contains('used') && !L.el.classList.contains('gone')) { const r = L.el._bi; if (r != null) { L.el.textContent = decorate(r); L.fit = true; } } });
+      if (api.tray) [...root.querySelectorAll('.chip')].forEach(b => { if (!b.disabled) b.textContent = decorate(+b.dataset.bi); });
+    };
+    // In-scene runes remember their block for the hints
+    st.labels.forEach(L => { if (L.el.dataset.k != null) { const txt = L.el.textContent; L.el._bi = S.blocks.findIndex(b => b[1] === txt); } });
+    if (api.tray) {
+      const wrap = root.querySelector('.chips'), idx = S.blocks.map((b, i) => i).map(i => [Math.random(), i]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+      idx.forEach(bi => {
+        const b = document.createElement('button'); b.className = 'chip'; b.dataset.bi = String(bi); wrap.appendChild(b);
+        dragPick(b, () => { if (ctx.pick(bi)) b.disabled = true; else { b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); } }, () => [host]);
+      });
+    } else root.querySelector('.chips').remove();
+    relabel();
+  }
+  function typeOut(el, text) { el.textContent = ''; let i = 0; const tick = () => { if (!el.isConnected) return; el.textContent = text.slice(0, ++i); if (i < text.length) setTimeout(tick, 22); }; setTimeout(tick, 250); }
+  function dragPick(btn, act, zones) {
+    let st = null;
+    const inside = (el, e) => { const r = el.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; };
+    btn.addEventListener('pointerdown', (e) => { if (!btn.disabled) st = { x: e.clientX, y: e.clientY, id: e.pointerId, drag: false }; });
+    btn.addEventListener('pointermove', (e) => {
+      if (!st || e.pointerId !== st.id) return;
+      if (!st.drag && Math.hypot(e.clientX - st.x, e.clientY - st.y) > 8) {
+        st.drag = true; try { btn.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+        const r = btn.getBoundingClientRect(); st.ox = st.x - r.left; st.oy = st.y - r.top;
+        st.ghost = btn.cloneNode(true); st.ghost.classList.add('drag-ghost');
+        Object.assign(st.ghost.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px' });
+        btn.closest('.card').appendChild(st.ghost); btn.classList.add('lifted'); zones().forEach(z => z.classList.add('drop-on'));
+      }
+      if (st.drag) { st.ghost.style.left = (e.clientX - st.ox) + 'px'; st.ghost.style.top = (e.clientY - st.oy) + 'px'; zones().forEach(z => z.classList.toggle('drop-over', inside(z, e))); }
+    });
+    const end = (e) => { if (!st) return; const s = st; st = null; if (!s.drag) return; btn._dragged = true; setTimeout(() => { btn._dragged = false; }, 0); s.ghost.remove(); btn.classList.remove('lifted'); zones().forEach(z => z.classList.remove('drop-on', 'drop-over')); if (e.type === 'pointerup' && zones().some(z => inside(z, e))) act(); };
+    btn.addEventListener('pointerup', end); btn.addEventListener('pointercancel', end);
+    btn.addEventListener('click', (e) => { if (btn._dragged) { e.preventDefault(); return; } act(); });
+  }
+  const all = () => Object.keys(KINDS).forEach(makeCard);
+  if (!T) { document.querySelector('.cards').innerHTML = '<p class="lede">The 3D library did not load. Check the connection and reload.</p>'; return; }
+  all();
+  document.querySelectorAll('[data-len]').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('[data-len]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); LEN = b.dataset.len; all(); }));
+  $('again').addEventListener('click', all);
+  addEventListener('resize', () => Object.values(live).forEach(l => { l.st.size(); l.st.refit(); }));
+})();
+</script>

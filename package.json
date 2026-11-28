@@ -1,0 +1,13 @@
+{
+  "name": "saving-mr-saymaz",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Saving Mr. Saymaz: match-3 English practice for grades 5-8.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "package": "node scripts/build.mjs && node scripts/package.mjs",
+    "serve": "node scripts/build.mjs && cd dist && python3 -m http.server 8080"
+  },
+  "engines": { "node": ">=18" }
+}

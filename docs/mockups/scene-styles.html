@@ -1,0 +1,422 @@
+<title>Scene Styles</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap">
+<style>
+/* Layout: two phone-width scene cards side by side on wide screens, stacked on phones. */
+:root {
+  --bg: #f4efe4; --panel: #fffaf0; --ink: #1f2a4a; --muted: #5d5a70; --line: #e2d3ab; --gold: #e3a531; --go: #3fae3a; --go-dark: #2f8f33; --danger: #e2572b;
+  --display: "Baloo 2", "Nunito", system-ui, sans-serif; --body: "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #10152c; --panel: #1b2242; --ink: #eef0fb; --muted: #aeb3cf; --line: #333c66; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #10152c; --panel: #1b2242; --ink: #eef0fb; --muted: #aeb3cf; --line: #333c66; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); }
+.wrap { max-width: 1000px; margin: 0 auto; padding-block: 22px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { margin: 0; font: 800 clamp(28px, 6vw, 40px)/1.05 var(--display); text-wrap: balance; }
+.lead { margin: 6px 0 20px; max-width: 62ch; font: 700 15px/1.5 var(--body); color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 22px; }
+.card { min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 22px; background: var(--panel); box-shadow: 0 0 0 1.5px var(--line); }
+.card h2 { margin: 0; font: 800 22px/1.1 var(--display); display: flex; align-items: baseline; gap: 8px; }
+.card h2 small { font: 900 11px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.card p { margin: 0; font: 700 13.5px/1.45 var(--body); color: var(--muted); }
+.stage { position: relative; width: 100%; aspect-ratio: 393 / 290; max-width: 100%; border-radius: 20px; overflow: hidden; background: #241b35; box-shadow: 0 0 0 4px #1f2a4a, 0 0 0 7px var(--gold); margin: 6px 4px 4px; width: calc(100% - 8px); }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.flash { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at center, transparent 40%, rgba(255,50,30,.55)); transition: opacity .25s; }
+.vig { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 0 rgba(255,40,20,0); transition: box-shadow .4s; }
+.tag { position: absolute; left: 10px; top: 10px; padding: 4px 9px; border-radius: 999px; background: rgba(20,24,52,.78); color: #fff; font: 800 11px/1 var(--body); letter-spacing: .06em; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { border: 0; cursor: pointer; min-height: 44px; padding: 0 16px; border-radius: 13px; font: 800 15px/1 var(--display); color: #fff; }
+.btn.atk { background: linear-gradient(#ff8a5a, var(--danger)); box-shadow: inset 0 -4px 0 #a83a17, 0 0 0 2px #1f2a4a; }
+.btn.ok { background: linear-gradient(#6fdc66, var(--go)); box-shadow: inset 0 -4px 0 var(--go-dark), 0 0 0 2px #1f2a4a; }
+.btn:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.slider { flex: 1 1 160px; min-width: 0; display: flex; align-items: center; gap: 8px; font: 800 12.5px/1 var(--body); color: var(--muted); }
+.slider input { flex: 1; min-width: 0; accent-color: var(--danger); }
+.notes { margin: 0; padding-left: 18px; font: 700 13px/1.5 var(--body); color: var(--muted); }
+.notes b { color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .flash, .vig { transition: none; } }
+</style>
+
+<div class="wrap">
+  <h1>Scene Styles</h1>
+  <p class="lead">Two directions for the 3D box, both with a closer, cinematic camera. Tap <b>Dragon attacks</b> and <b>Right answer</b>, and drag the slider to bring the danger closer.</p>
+  <div class="grid">
+    <section class="card" aria-labelledby="h-toon">
+      <h2 id="h-toon"><small>Option 2</small>Toon 3D</h2>
+      <p>Everything is 3D, drawn with flat cel-shaded colour and thick ink outlines like your Mr. Saymaz art. He is a new, more expressive model.</p>
+      <div class="stage" id="stageToon"><span class="tag">Toon 3D</span><div class="vig"></div><div class="flash"></div></div>
+      <div class="controls">
+        <button class="btn atk" id="toonAtk">Dragon attacks</button>
+        <button class="btn ok" id="toonOk">Right answer</button>
+        <label class="slider" for="toonNear">Far<input type="range" id="toonNear" min="0" max="100" value="35" aria-label="How close the dragon is">Close</label>
+      </div>
+      <ul class="notes">
+        <li><b>Strength:</b> one consistent look; he can act out every reaction (flinch, cheer, run).</li>
+        <li><b>Trade-off:</b> a simpler, toy-like Mr. Saymaz rather than the painted one.</li>
+      </ul>
+    </section>
+    <section class="card" aria-labelledby="h-hyb">
+      <h2 id="h-hyb"><small>Option 3</small>Hybrid</h2>
+      <p>The same toon room and dragon, with your painted Mr. Saymaz poses standing in the scene, lit and shadowed to blend in.</p>
+      <div class="stage" id="stageHyb"><span class="tag">Hybrid</span><div class="vig"></div><div class="flash"></div></div>
+      <div class="controls">
+        <button class="btn atk" id="hybAtk">Dragon attacks</button>
+        <button class="btn ok" id="hybOk">Right answer</button>
+        <label class="slider" for="hybNear">Far<input type="range" id="hybNear" min="0" max="100" value="35" aria-label="How close the dragon is">Close</label>
+      </div>
+      <ul class="notes">
+        <li><b>Strength:</b> it is exactly your Mr. Saymaz, with the painted detail.</li>
+        <li><b>Trade-off:</b> he can only switch between drawn poses; a scared or running pose would need new art.</li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+  const T = THREE;
+  const C = (hex) => new T.Color(hex).convertSRGBToLinear();
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const INK = C(0x1b1530);
+  // Three flat light bands: the cel-shaded look.
+  const ramp = new T.DataTexture(new Uint8Array([70, 150, 255]), 3, 1, T.LuminanceFormat);
+  ramp.minFilter = ramp.magFilter = T.NearestFilter; ramp.needsUpdate = true;
+  const toon = (hex, extra) => new T.MeshToonMaterial(Object.assign({ color: C(hex), gradientMap: ramp }, extra || {}));
+  const inkMat = new T.MeshBasicMaterial({ color: INK, side: T.BackSide });
+  // Ink outline: a slightly bigger copy, drawn from the inside.
+  function outline(m, t) {
+    t = t == null ? 0.028 : t;
+    m.geometry.computeBoundingBox();
+    const s = new T.Vector3(); m.geometry.boundingBox.getSize(s);
+    const o = new T.Mesh(m.geometry, inkMat);
+    o.scale.set(1 + 2 * t / Math.max(s.x, 0.05), 1 + 2 * t / Math.max(s.y, 0.05), 1 + 2 * t / Math.max(s.z, 0.05));
+    m.add(o); return m;
+  }
+  function mesh(geo, mat, x, y, z, parent, noLine, t) {
+    const m = new T.Mesh(geo, mat); m.position.set(x || 0, y || 0, z || 0);
+    if (!noLine) outline(m, t);
+    if (parent) parent.add(m);
+    return m;
+  }
+
+  /* ---------- The room: a close, warm corner of the castle ---------- */
+  function brickTexture() {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 256;
+    const g = c.getContext('2d');
+    g.fillStyle = '#3a2f55'; g.fillRect(0, 0, 512, 256);
+    const cols = ['#6d6290', '#655a88', '#74699a', '#5e5482'];
+    for (let r = 0; r < 8; r++) for (let i = -1; i < 9; i++) {
+      const x = i * 64 + (r % 2) * 32, y = r * 32;
+      g.fillStyle = cols[(r * 3 + i) & 3]; g.fillRect(x + 3, y + 3, 58, 26);
+      g.fillStyle = 'rgba(255,255,255,.08)'; g.fillRect(x + 3, y + 3, 58, 5);
+    }
+    const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(3, 2);
+    return t;
+  }
+  function buildRoom(scene) {
+    scene.background = C(0x241b35);
+    scene.fog = new T.Fog(C(0x241b35), 12, 24);
+    scene.add(new T.HemisphereLight(C(0xffe8d0), C(0x2a2040), 0.38));
+    const key = new T.DirectionalLight(C(0xfff0dc), 1.25); key.position.set(-2.5, 5, 6); scene.add(key);
+    const rim = new T.DirectionalLight(C(0x9fb6ff), 0.5); rim.position.set(-4, 3, -4); scene.add(rim);
+    const wall = new T.Mesh(new T.PlaneGeometry(16, 8), new T.MeshToonMaterial({ map: brickTexture(), gradientMap: ramp }));
+    wall.position.set(0, 3, -2.2); scene.add(wall);
+    // Floor slabs with ink edges.
+    const slabA = toon(0x9a93bf), slabB = toon(0x8b84b2);
+    for (let i = -6; i <= 6; i++) for (let j = 0; j < 3; j++) {
+      const s = mesh(new T.BoxGeometry(0.96, 0.22, 0.96), (i + j) % 2 ? slabA : slabB, i * 1.0, -0.11, -1.4 + j * 1.0, scene, false, 0.02);
+      s.rotation.y = (Math.random() - 0.5) * 0.04;
+    }
+    mesh(new T.BoxGeometry(14, 1.2, 3.2), toon(0x4d4670), 0, -0.82, -0.4, scene, true);
+    // A broken archway on the left: the danger comes from the dark.
+    const arch = new T.Group(); arch.position.set(-3.6, 0, -2.0); scene.add(arch);
+    mesh(new T.BoxGeometry(0.5, 3.2, 0.5), toon(0x5c537f), -1.4, 1.6, 0, arch);
+    mesh(new T.BoxGeometry(0.5, 2.4, 0.5), toon(0x5c537f), 1.4, 1.2, 0, arch);
+    const hole = new T.Mesh(new T.CircleGeometry(1.3, 24, 0, Math.PI), new T.MeshBasicMaterial({ color: C(0x0d0818) })); hole.position.set(0, 2.2, -0.05); arch.add(hole);
+    mesh(new T.PlaneGeometry(2.6, 2.2), new T.MeshBasicMaterial({ color: C(0x0d0818) }), 0, 1.1, -0.06, arch, true);
+    // Torches with flickering flames.
+    const flames = [];
+    for (const x of [-1.0, 3.4]) {
+      mesh(new T.CylinderGeometry(0.06, 0.04, 0.5, 6), toon(0x6a4024), x, 2.6, -2.1, scene).rotation.z = 0.2;
+      const f = new T.Mesh(new T.ConeGeometry(0.16, 0.42, 7), new T.MeshBasicMaterial({ color: C(0xffa52e) })); f.position.set(x + 0.06, 3.05, -2.05); scene.add(f);
+      const core = new T.Mesh(new T.ConeGeometry(0.08, 0.24, 7), new T.MeshBasicMaterial({ color: C(0xfff3a8) })); core.position.set(x + 0.06, 2.98, -2.0); scene.add(core);
+      const l = new T.PointLight(C(0xffb060), 1.2, 7, 2); l.position.set(x, 3, -1.4); scene.add(l);
+      flames.push({ f, core, l, seed: Math.random() * 9 });
+    }
+    // A banner and the exit door behind the hero.
+    const ban = mesh(new T.BoxGeometry(0.7, 1.3, 0.05), toon(0x2f7fc4), 1.6, 3.4, -2.12, scene); void ban;
+    mesh(new T.BoxGeometry(0.34, 0.34, 0.06), toon(0xf6c43f), 1.6, 3.4, -2.08, scene).rotation.z = Math.PI / 4;
+    const door = mesh(new T.BoxGeometry(1.5, 2.6, 0.2), toon(0x8a5a32), 4.6, 1.3, -2.0, scene);
+    for (let i = 0; i < 5; i++) mesh(new T.DodecahedronGeometry(0.34, 0), toon(0xb9b3a6), 4.1 + (i % 3) * 0.45, 0.3 + Math.floor(i / 3) * 0.45, -1.4 + (i % 2) * 0.2, scene).rotation.set(i, i * 2, 0);
+    void door;
+    return flames;
+  }
+
+  /* ---------- The dragon, cel-shaded ---------- */
+  function buildDragon(scene) {
+    const red = toon(0xc8323f), redD = toon(0x8f1f2e), belly = toon(0xf0a14a), horn = toon(0xf6ead0), white = toon(0xffffff), yellow = toon(0xffd84a, { emissive: C(0x553300) });
+    const root = new T.Group(); scene.add(root);
+    const head = new T.Group(); root.add(head);
+    mesh(new T.BoxGeometry(1.15, 0.85, 0.95), red, 0, 0, 0, head);
+    mesh(new T.BoxGeometry(1.0, 0.46, 0.78), red, 0.95, -0.12, 0, head);
+    mesh(new T.BoxGeometry(0.5, 0.16, 0.8), redD, 0.2, 0.46, 0, head);
+    const jaw = new T.Group(); jaw.position.set(0.35, -0.3, 0); head.add(jaw);
+    mesh(new T.BoxGeometry(1.15, 0.2, 0.72), belly, 0.55, -0.12, 0, jaw);
+    for (let i = 0; i < 4; i++) for (const z of [-0.28, 0.28]) { const t = mesh(new T.ConeGeometry(0.05, 0.16, 5), white, 0.75 + i * 0.22, -0.4, z, head, false, 0.012); t.rotation.z = Math.PI; }
+    for (const z of [-0.3, 0.3]) {
+      const h = mesh(new T.ConeGeometry(0.11, 0.6, 6), horn, -0.35, 0.65, z, head); h.rotation.set(z > 0 ? -0.3 : 0.3, 0, 0.8);
+      const eg = new T.Group(); eg.position.set(0.32, 0.18, z * 1.48); head.add(eg);
+      mesh(new T.SphereGeometry(0.17, 14, 10), yellow, 0, 0, 0, eg, false, 0.02);
+      mesh(new T.BoxGeometry(0.05, 0.22, 0.06), new T.MeshBasicMaterial({ color: INK }), 0.06, 0, z > 0 ? 0.13 : -0.13, eg, true);
+      mesh(new T.BoxGeometry(0.42, 0.08, 0.3), redD, 0.02, 0.17, 0, eg).rotation.z = -0.3;
+      mesh(new T.SphereGeometry(0.04, 6, 5), new T.MeshBasicMaterial({ color: INK }), 1.42, 0.02, z * 0.55, head, true);
+    }
+    // Neck: a chain of balls curving back into the arch, with spikes.
+    const neck = [];
+    for (let i = 0; i < 9; i++) {
+      const r = 0.42 - i * 0.012;
+      const b = mesh(new T.SphereGeometry(r, 14, 10), i % 2 ? red : redD, 0, 0, 0, root, false, 0.022);
+      const sp = mesh(new T.ConeGeometry(0.1, 0.3, 5), horn, 0, r + 0.08, 0, b, false, 0.015); void sp;
+      neck.push(b);
+    }
+    // Wings behind the neck.
+    const wings = [];
+    for (const z of [-1, 1]) {
+      const sh = new T.Shape(); sh.moveTo(0, 0); sh.lineTo(-0.4, 1.7); sh.lineTo(-1.1, 1.2); sh.lineTo(-1.6, 1.5); sh.lineTo(-1.9, 0.7); sh.lineTo(-2.4, 0.8); sh.lineTo(-1.6, -0.2); sh.lineTo(0, 0);
+      const w = new T.Mesh(new T.ShapeGeometry(sh), toon(0x8f1f2e, { side: T.DoubleSide }));
+      const pv = new T.Group(); pv.add(w); root.add(pv);
+      const ln = new T.LineSegments(new T.EdgesGeometry(w.geometry), new T.LineBasicMaterial({ color: INK })); w.add(ln);
+      wings.push({ pv, z });
+    }
+    const fireLight = new T.PointLight(C(0xff8a30), 0, 8, 2); scene.add(fireLight);
+    return { root, head, jaw, neck, wings, fireLight, lunge: 0, recoil: 0, breath: 0 };
+  }
+
+  /* ---------- Mr. Saymaz, cel-shaded (toon option) ---------- */
+  function buildToonSaymaz() {
+    const g = new T.Group(), body = new T.Group(); g.add(body);
+    const skin = toon(0xf0bf94), skinD = toon(0xd9a074), polo = toon(0xfafaff), poloD = toon(0xdfe0ea), pants = toon(0x4d4541), black = toon(0x1d1a1f), hair = toon(0x8a5530), hairD = toon(0x5a3a22), green = toon(0x3f9a55), brown = toon(0x5a3a22), silver = toon(0xc8c8d4);
+    // Wide pleated trousers: two legs, flared at the hem, with a crease line.
+    for (const s of [-1, 1]) {
+      const leg = mesh(new T.CylinderGeometry(0.16, 0.21, 0.98, 14), pants, s * 0.2, 0.57, 0, body); leg.rotation.z = s * 0.04;
+      mesh(new T.BoxGeometry(0.012, 0.9, 0.02), toon(0x3a3330), 0, 0, 0.215, leg, true);
+      mesh(new T.BoxGeometry(0.24, 0.12, 0.42), black, s * 0.21, 0.06, 0.07, body);
+    }
+    mesh(new T.CylinderGeometry(0.33, 0.33, 0.09, 18), black, 0, 1.08, 0, body);
+    mesh(new T.BoxGeometry(0.11, 0.08, 0.05), silver, 0, 1.08, 0.33, body, false, 0.01);
+    // Polo: a shaped torso with a collar, placket and short sleeves.
+    const prof = [[0.0, 0], [0.33, 0], [0.35, 0.18], [0.38, 0.42], [0.42, 0.6], [0.36, 0.7], [0.14, 0.76], [0, 0.76]].map(([x, y]) => new T.Vector2(x, y));
+    const torso = mesh(new T.LatheGeometry(prof, 20), polo, 0, 1.1, 0, body, false, 0.026); torso.scale.z = 0.78;
+    mesh(new T.BoxGeometry(0.07, 0.22, 0.02), poloD, 0, 1.73, 0.27, body, true);
+    for (let i = 0; i < 2; i++) mesh(new T.SphereGeometry(0.02, 6, 5), toon(0xc9c6d4), 0, 1.78 - i * 0.09, 0.285, body, true);
+    for (const s of [-1, 1]) { const c = mesh(new T.BoxGeometry(0.17, 0.05, 0.12), polo, s * 0.09, 1.86, 0.22, body, false, 0.012); c.rotation.set(0.6, 0, s * 0.5); }
+    const arms = [];
+    for (const s of [-1, 1]) {
+      const sh = new T.Group(); sh.position.set(s * 0.42, 1.74, 0); body.add(sh);
+      mesh(new T.CylinderGeometry(0.135, 0.15, 0.26, 12), polo, 0, -0.08, 0, sh);
+      mesh(new T.CylinderGeometry(0.085, 0.075, 0.6, 10), skin, 0, -0.42, 0, sh);
+      const hand = mesh(new T.SphereGeometry(0.1, 10, 8), skin, 0, -0.76, 0.02, sh); hand.scale.set(0.9, 1.1, 0.8);
+      if (s < 0) mesh(new T.CylinderGeometry(0.092, 0.092, 0.07, 10), black, 0, -0.64, 0, sh, false, 0.01);
+      arms.push(sh);
+    }
+    mesh(new T.CylinderGeometry(0.1, 0.12, 0.16, 10), skin, 0, 1.92, 0, body, true);
+    // Head: big and round for expression.
+    const head = new T.Group(); head.position.set(0, 2.32, 0); body.add(head);
+    const skull = mesh(new T.SphereGeometry(0.4, 24, 18), skin, 0, 0, 0, head, false, 0.026); skull.scale.set(0.92, 1.02, 0.9);
+    for (const s of [-1, 1]) mesh(new T.SphereGeometry(0.075, 8, 6), skin, s * 0.36, -0.02, -0.02, head);
+    const cap = mesh(new T.SphereGeometry(0.405, 24, 12, 0, Math.PI * 2, 0, Math.PI * 0.3), hairD, 0, 0.03, -0.03, head, true); cap.scale.set(0.94, 1.02, 0.94);
+    const curls = [[0, 0.36, 0.12], [-0.15, 0.33, 0.1], [0.15, 0.33, 0.1], [-0.08, 0.4, -0.05], [0.09, 0.41, -0.04], [-0.22, 0.27, 0.02], [0.22, 0.27, 0.02], [0, 0.31, 0.24], [-0.12, 0.29, 0.22], [0.12, 0.29, 0.22], [0, 0.38, -0.18]];
+    for (const [x, y, z] of curls) mesh(new T.SphereGeometry(0.105, 10, 8), hair, x, y, z, head, false, 0.016);
+    const eyes = [];
+    for (const s of [-1, 1]) {
+      const eg = new T.Group(); eg.position.set(s * 0.13, 0.0, 0.33); head.add(eg);
+      mesh(new T.SphereGeometry(0.058, 12, 10), toon(0xffffff), 0, 0, 0, eg, false, 0.012);
+      mesh(new T.SphereGeometry(0.036, 10, 8), green, 0, 0, 0.034, eg, true);
+      mesh(new T.SphereGeometry(0.019, 8, 6), new T.MeshBasicMaterial({ color: INK }), 0, 0, 0.056, eg, true);
+      mesh(new T.SphereGeometry(0.009, 6, 5), new T.MeshBasicMaterial({ color: 0xffffff }), 0.012, 0.014, 0.068, eg, true);
+      const brow = mesh(new T.BoxGeometry(0.13, 0.028, 0.03), brown, s * 0.13, 0.11, 0.34, head, false, 0.007); brow.rotation.z = -s * 0.1;
+      eyes.push(eg);
+    }
+    const nose = mesh(new T.SphereGeometry(0.038, 10, 8), skinD, 0, -0.07, 0.385, head, false, 0.01); nose.scale.set(0.9, 1.1, 1);
+    // Handlebar mustache: two curls rising at the tips; a small beard under the lip.
+    for (const s of [-1, 1]) {
+      const pts = [[0.012, -0.135, 0.385], [0.07, -0.15, 0.375], [0.135, -0.155, 0.35], [0.185, -0.12, 0.31], [0.2, -0.075, 0.285], [0.18, -0.05, 0.285]].map(([x, y, z]) => new T.Vector3(s * x, y, z));
+      const m = mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 20, 0.024, 7, false), brown, 0, 0, 0, head, true);
+      const ln = mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 20, 0.036, 7, false), inkMat, 0, 0, 0, head, true); void m; void ln;
+    }
+    mesh(new T.BoxGeometry(0.045, 0.05, 0.03), brown, 0, -0.29, 0.335, head, false, 0.006);
+    const mouth = mesh(new T.SphereGeometry(0.055, 10, 8), new T.MeshBasicMaterial({ color: C(0x7a1f25) }), 0, -0.215, 0.355, head, true); mouth.scale.set(1.2, 0.25, 0.5);
+    g.scale.setScalar(1.06);
+    return { g, body, head, arms, eyes, mouth, mode: 'idle', modeT: 0 };
+  }
+
+  /* ---------- Painted Mr. Saymaz in the scene (hybrid option) ---------- */
+  function buildSpriteSaymaz(scene, onReady) {
+    const loader = new T.TextureLoader(), poses = {}, names = ['think', 'fist', 'thumbs', 'arms'];
+    let left = names.length;
+    const mat = new T.MeshBasicMaterial({ transparent: true, alphaTest: 0.04, color: C(0xfff1e2) });
+    const plane = new T.Mesh(new T.PlaneGeometry(1, 1), mat);
+    const g = new T.Group(); g.add(plane);
+    const shadow = new T.Mesh(new T.CircleGeometry(0.62, 24), new T.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35 }));
+    shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.01; shadow.scale.set(1, 0.45, 1); g.add(shadow);
+    for (const n of names) loader.load(`saymaz/${n}.webp`, (t) => { t.encoding = T.sRGBEncoding; poses[n] = t; if (--left === 0) { set('think'); onReady && onReady(); } });
+    const H = 2.75;
+    function set(n) { const t = poses[n]; if (!t) return; mat.map = t; mat.needsUpdate = true; const a = t.image.width / t.image.height; plane.scale.set(H * a, H, 1); plane.position.y = H / 2; }
+    plane.userData.H = H;
+    return { g, plane, mat, set, mode: 'idle', modeT: 0, pose: 'think' };
+  }
+
+  /* ---------- One scene card ---------- */
+  function makeScene(stageId, kind) {
+    const host = document.getElementById(stageId);
+    const renderer = new T.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    renderer.outputEncoding = T.sRGBEncoding;
+    host.prepend(renderer.domElement);
+    const scene = new T.Scene();
+    const camera = new T.PerspectiveCamera(30, 1.35, 0.1, 60);
+    const flames = buildRoom(scene);
+    const dragon = buildDragon(scene);
+    let hero, sprite;
+    if (kind === 'toon') { hero = buildToonSaymaz(); hero.g.position.set(1.7, 0, 0.3); hero.g.rotation.y = -0.35; scene.add(hero.g); }
+    else { sprite = buildSpriteSaymaz(scene); sprite.g.position.set(1.75, 0, 0.3); scene.add(sprite.g); }
+    const contact = new T.Mesh(new T.CircleGeometry(0.62, 24), new T.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.3 }));
+    contact.rotation.x = -Math.PI / 2; contact.scale.set(1, 0.5, 1); contact.position.set(1.7, 0.01, 0.3);
+    if (kind === 'toon') scene.add(contact);
+    // Particles: fire, sparks and stars.
+    const parts = [];
+    const pGeo = new T.IcosahedronGeometry(0.09, 0);
+    function emit(color, pos, vel, size, life, grav) {
+      const m = new T.Mesh(pGeo, new T.MeshBasicMaterial({ color: C(color), transparent: true }));
+      m.position.copy(pos); m.scale.setScalar(size); scene.add(m);
+      parts.push({ m, vel, life, max: life, size, grav: grav || 0 });
+    }
+    let near = 0.35, shake = 0, time = 0, visible = true;
+    const flash = host.querySelector('.flash'), vig = host.querySelector('.vig');
+    function setNear(v) { near = v; vig.style.boxShadow = `inset 0 0 ${30 + v * 60}px ${v * 18}px rgba(255,40,20,${0.12 + v * 0.35})`; }
+    setNear(near);
+    function attack() {
+      dragon.lunge = 1; dragon.breath = 1.1; shake = reduce ? 0.02 : 0.14;
+      flash.style.opacity = 1; setTimeout(() => { flash.style.opacity = 0; }, 260);
+      if (hero) { hero.mode = 'flinch'; hero.modeT = 0; }
+      if (sprite) { sprite.mode = 'flinch'; sprite.modeT = 0; }
+    }
+    function correct() {
+      dragon.recoil = 1; shake = reduce ? 0 : 0.05;
+      const at = new T.Vector3(1.7, 2.6, 0.5);
+      for (let i = 0; i < 26; i++) emit([0xffe14d, 0xffffff, 0x9be58a, 0x7fd0f5][i % 4], at.clone(), new T.Vector3((Math.random() - 0.5) * 3, 1.5 + Math.random() * 2.5, (Math.random() - 0.5) * 1.5), 0.7 + Math.random() * 0.6, 1.1, -5);
+      if (hero) { hero.mode = 'cheer'; hero.modeT = 0; }
+      if (sprite) { sprite.mode = 'cheer'; sprite.modeT = 0; sprite.set('fist'); }
+    }
+    function resize() {
+      const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
+      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    }
+    new ResizeObserver(resize).observe(host); resize();
+    if (window.IntersectionObserver) new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(host);
+    const neckPts = Array.from({ length: 9 }, () => new T.Vector3());
+
+    function update(dt) {
+      time += dt;
+      for (const f of flames) { const k = 0.85 + Math.sin(time * 13 + f.seed) * 0.08 + Math.sin(time * 7 + f.seed * 2) * 0.07; f.f.scale.set(1, k, 1); f.core.scale.set(1, k, 1); f.l.intensity = 1.2 * k; }
+      // The dragon: its head sits closer as the slider moves, lunges on an attack, flinches back on a right answer.
+      dragon.lunge = Math.max(0, dragon.lunge - dt * 2.2); dragon.recoil = Math.max(0, dragon.recoil - dt * 1.6); dragon.breath -= dt;
+      const lunge = Math.sin(Math.min(1, 1 - dragon.lunge) * Math.PI) * (dragon.lunge > 0 ? 0.7 : 0);
+      const hx = lerp(-2.3, -1.0, near) + lunge - dragon.recoil * 0.7, hy = 1.95 + Math.sin(time * 1.6) * 0.1;
+      dragon.head.position.set(hx, hy, 0.2);
+      dragon.head.rotation.z = Math.sin(time * 1.3) * 0.05 - 0.12 + dragon.recoil * 0.35;
+      for (let i = 0; i < 9; i++) {
+        const p = neckPts[i].set(hx - 0.7 - i * 0.42, hy - 0.3 - i * 0.22 + Math.sin(time * 2 - i * 0.6) * 0.08, 0.1 - i * 0.08);
+        dragon.neck[i].position.copy(p);
+      }
+      dragon.wings.forEach((w, k) => { const b = dragon.neck[6].position; w.pv.position.set(b.x + 0.2, b.y + 0.3, b.z + w.z * 0.4); w.pv.rotation.set(w.z * 0.35, 0, 0.3 + Math.sin(time * 3.5 + k * 0.4) * 0.35); });
+      const breathing = dragon.breath > 0;
+      dragon.jaw.rotation.z = lerp(dragon.jaw.rotation.z, breathing ? -0.55 : -0.04 - Math.sin(time * 2) * 0.03, Math.min(1, dt * 12));
+      const mouth = new T.Vector3(hx + 1.55, hy - 0.3, 0.2);
+      dragon.fireLight.position.copy(mouth); dragon.fireLight.intensity = breathing ? 2.6 + Math.random() : 0;
+      if (breathing) for (let i = 0; i < 4; i++) emit([0xffe066, 0xffa22e, 0xff6a20][i % 3], mouth, new T.Vector3(3.2 + Math.random() * 2, (Math.random() - 0.6) * 1.1, (Math.random() - 0.5) * 1.1), 0.9 + Math.random() * 0.9, 0.55, 0);
+      else if (Math.random() < dt * 3) emit(0x6a6070, mouth.clone().add(new T.Vector3(0, 0.25, 0)), new T.Vector3(0.3, 0.7, 0), 0.6, 1.0, 0);
+      // Mr. Saymaz reacts.
+      if (hero) {
+        hero.modeT += dt;
+        const breathe = Math.sin(time * 2.2) * 0.015;
+        let lean = 0, armL = -0.22, armR = 0.22, jump = 0, open = 0.25, armX = 0;
+        if (hero.mode === 'flinch') {
+          const k = Math.min(1, hero.modeT * 6) * Math.max(0, 1 - Math.max(0, hero.modeT - 0.8) * 2);
+          lean = -0.22 * k; armL = lerp(-0.22, -2.2, k); armR = lerp(0.22, 2.2, k); armX = -0.5 * k; open = lerp(0.25, 1.4, k);
+          if (hero.modeT > 1.4) hero.mode = 'idle';
+        } else if (hero.mode === 'cheer') {
+          const k = Math.min(1, hero.modeT * 5) * Math.max(0, 1 - Math.max(0, hero.modeT - 1.1) * 2);
+          armR = lerp(0.22, 2.75, k); armL = lerp(-0.22, -0.5, k); jump = Math.max(0, Math.sin(Math.min(1, hero.modeT * 2.2) * Math.PI)) * 0.35; open = lerp(0.25, 1.0, k);
+          if (hero.modeT > 1.7) hero.mode = 'idle';
+        } else {
+          const worry = near;   // closer danger: he leans away and glances back
+          lean = -0.08 * worry; armL = -0.22 - worry * 0.2; armR = 0.22 + worry * 0.2;
+          hero.head.rotation.y = lerp(0.1, -0.5, worry * (0.5 + 0.5 * Math.sin(time * 1.5)));
+        }
+        hero.body.rotation.z = lean; hero.body.position.y = jump + breathe;
+        hero.arms[0].rotation.z = armL; hero.arms[1].rotation.z = armR; hero.arms[0].rotation.x = hero.arms[1].rotation.x = armX;
+        hero.mouth.scale.y = lerp(hero.mouth.scale.y, open * 0.4, Math.min(1, dt * 14));
+        const blink = (time % 3.4) < 0.1 ? 0.1 : 1;
+        hero.eyes.forEach(e => { e.scale.y = blink * (hero.mode === 'flinch' ? 1.25 : 1); });
+        hero.g.position.x = lerp(1.7, 2.25, near);
+        contact.position.x = hero.g.position.x; contact.scale.set(1 - jump * 0.6, 0.5 - jump * 0.3, 1);
+      }
+      if (sprite) {
+        sprite.modeT += dt;
+        let lean = 0, squash = 1, jump = 0;
+        if (sprite.mode === 'flinch') {
+          const k = Math.max(0, 1 - sprite.modeT * 1.4);
+          lean = 0.16 * k; squash = 1 - 0.06 * k; sprite.mat.color.copy(C(0xfff1e2)).lerp(C(0xff9a6a), k * 0.6);
+          sprite.g.position.x = lerp(1.75, 2.3, near) + Math.sin(sprite.modeT * 60) * 0.03 * k;
+          if (sprite.modeT > 1) sprite.mode = 'idle';
+        } else if (sprite.mode === 'cheer') {
+          jump = Math.max(0, Math.sin(Math.min(1, sprite.modeT * 2.2) * Math.PI)) * 0.35;
+          squash = 1 + Math.sin(Math.min(1, sprite.modeT * 3) * Math.PI) * 0.05;
+          sprite.mat.color.copy(C(0xfff1e2));
+          if (sprite.modeT > 1.3 && sprite.pose !== 'thumbs') { sprite.set('thumbs'); sprite.pose = 'thumbs'; }
+          if (sprite.modeT > 2.6) { sprite.mode = 'idle'; sprite.set('think'); sprite.pose = 'think'; }
+        } else {
+          sprite.mat.color.copy(C(0xfff1e2)).lerp(C(0xffd3a8), dragon.fireLight.intensity > 0 ? 0.5 : 0);
+          sprite.g.position.x = lerp(1.75, 2.3, near);
+          squash = 1 + Math.sin(time * 2.2) * 0.008;
+        }
+        // Face the camera, lean and squash a little to feel alive.
+        sprite.plane.rotation.z = lean; sprite.plane.scale.y = sprite.plane.userData.H * squash;
+        sprite.plane.position.y = sprite.plane.scale.y / 2 + jump;
+      }
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const q = parts[i]; q.life -= dt;
+        q.vel.y += q.grav * dt; q.m.position.addScaledVector(q.vel, dt);
+        q.m.rotation.x += dt * 4; q.m.rotation.y += dt * 3;
+        const k = Math.max(0, q.life / q.max); q.m.scale.setScalar(q.size * (0.3 + 0.7 * k)); q.m.material.opacity = k;
+        if (q.life <= 0) { scene.remove(q.m); q.m.material.dispose(); parts.splice(i, 1); }
+      }
+      // Camera: close on the two of them, leaning in as the danger comes closer.
+      shake *= Math.pow(0.02, dt);
+      const cx = lerp(0.45, 0.65, near), cz = lerp(7.0, 5.9, near), cy = lerp(1.85, 1.7, near);
+      camera.position.set(cx + (Math.random() - 0.5) * shake, cy + (Math.random() - 0.5) * shake, cz);
+      camera.lookAt(lerp(0.35, 0.6, near), 1.4, 0);
+    }
+    return { renderer, scene, camera, update, attack, correct, setNear, get visible() { return visible; } };
+  }
+
+  const scenes = [];
+  function boot() {
+    const toonS = makeScene('stageToon', 'toon'), hybS = makeScene('stageHyb', 'hybrid');
+    scenes.push(toonS, hybS);
+    document.getElementById('toonAtk').onclick = toonS.attack; document.getElementById('toonOk').onclick = toonS.correct;
+    document.getElementById('hybAtk').onclick = hybS.attack; document.getElementById('hybOk').onclick = hybS.correct;
+    document.getElementById('toonNear').oninput = (e) => toonS.setNear(e.target.value / 100);
+    document.getElementById('hybNear').oninput = (e) => hybS.setNear(e.target.value / 100);
+    const clock = new T.Clock();
+    (function loop() {
+      requestAnimationFrame(loop);
+      const dt = Math.min(0.05, clock.getDelta());
+      for (const s of scenes) if (s.visible) { s.update(dt); s.renderer.render(s.scene, s.camera); }
+    })();
+  }
+  boot();
+})();
+</script>

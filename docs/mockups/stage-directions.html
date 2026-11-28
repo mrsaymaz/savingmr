@@ -1,0 +1,535 @@
+<title>Word Rescue Mock-ups</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap">
+<style>
+/* Layout: one column of three playable phone-sized demos, switched by tabs. Single night-navy game look, like the prototype. */
+:root {
+  --night: #17213f; --night-2: #22305c; --ink: #141d3b;
+  --cream: #fdf4dc; --cream-2: #f3e3b8; --cream-3: #e2cd95;
+  --gold: #f6c43f; --go: #4fc449; --go-dark: #2f8f33;
+  --en: #1f3f8f; --tr: #c22b3b; --muted: #6b6a7d; --text: #eef1ff; --text-dim: #b8c0e0;
+  --fire-a: #ffa25a; --fire-b: #e2572b; --wind-a: #ffe27a; --wind-b: #e0a61e;
+  --leaf-a: #96d97f; --leaf-b: #3f9a45; --water-a: #7fd0f5; --water-b: #2f7fc4;
+  --display: "Baloo 2", "Nunito", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --body: "Nunito", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+body {
+  background: var(--night);
+  background-image: radial-gradient(circle at 15% 0%, #2a3d74 0, transparent 50%), radial-gradient(circle at 100% 60%, #1d2b55 0, transparent 45%);
+  color: var(--text); font-family: var(--body);
+}
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 22px 40px; }
+header h1 { margin: 0; font: 800 clamp(28px, 6vw, 40px)/1.05 var(--display); text-wrap: balance; }
+header p { margin: 8px 0 0; max-width: 62ch; color: var(--text-dim); font: 700 15px/1.5 var(--body); }
+.tabs { display: flex; gap: 8px; margin: 20px 0 16px; flex-wrap: wrap; }
+.tab { border: 0; cursor: pointer; border-radius: 14px; padding: 10px 14px; background: var(--night-2); color: var(--text); font: 800 16px/1.1 var(--display); box-shadow: inset 0 -3px 0 #0b1128; text-align: left; }
+.tab small { display: block; font: 800 10px/1.2 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+.tab[aria-selected="true"] { background: var(--cream); color: var(--ink); box-shadow: 0 0 0 3px var(--gold); }
+.tab[aria-selected="true"] small { color: var(--go-dark); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.panel { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 26px; align-items: start; }
+@media (max-width: 760px) { .panel { grid-template-columns: minmax(0, 1fr); } }
+.notes h2 { margin: 0 0 4px; font: 800 26px/1.1 var(--display); }
+.notes .pitch { margin: 0 0 14px; color: var(--text-dim); font: 700 15px/1.5 var(--body); max-width: 60ch; }
+.notes dl { margin: 0; display: grid; gap: 12px; }
+.notes dt { font: 900 11px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+.notes dd { margin: 0; font: 700 14.5px/1.5 var(--body); color: var(--text); max-width: 62ch; }
+
+/* Demo phone */
+.phone { background: #0f1734; border-radius: 26px; padding: 12px; box-shadow: 0 0 0 3px #2c3a6b, 0 14px 40px rgba(0,0,0,.35); display: flex; flex-direction: column; gap: 10px; position: relative; overflow: hidden; }
+.phone-top { display: flex; gap: 8px; align-items: center; }
+.seg { display: flex; background: var(--night-2); border-radius: 12px; padding: 3px; gap: 3px; flex: 1; }
+.seg button { flex: 1; border: 0; cursor: pointer; border-radius: 9px; padding: 7px 4px; background: transparent; color: var(--text-dim); font: 800 13px/1 var(--display); }
+.seg button[aria-pressed="true"] { background: var(--cream); color: var(--ink); }
+.restart { border: 0; cursor: pointer; border-radius: 12px; padding: 9px 11px; background: var(--night-2); color: var(--text); font: 800 13px/1 var(--display); }
+.prompt { background: var(--cream); color: var(--ink); border-radius: 14px; padding: 8px 11px; min-height: 40px; box-shadow: inset 0 -3px 0 var(--cream-3); }
+.prompt .tag { display: inline-block; font: 900 9px/1 var(--body); letter-spacing: .08em; color: #fff; background: var(--tr); padding: 3px 5px; border-radius: 5px; margin-right: 6px; transform: translateY(-2px); }
+.prompt .tag.q { background: var(--en); }
+.prompt .p-main { font: 800 15px/1.25 var(--display); }
+.prompt .p-main.tr { color: var(--tr); }
+.prompt .p-sub { font: 700 12px/1.3 var(--body); color: var(--muted); margin-top: 3px; }
+.status { min-height: 34px; font: 800 13.5px/1.3 var(--display); color: var(--text-dim); padding: 0 4px; }
+.status.ok { color: #9be58a; } .status.miss { color: #ffb3a8; }
+.board { position: relative; margin: 0 auto; border-radius: 16px; background: var(--cream-2); box-shadow: inset 0 -4px 0 var(--cream-3); touch-action: none; user-select: none; -webkit-user-select: none; }
+.board svg.path { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; overflow: visible; }
+.t { position: absolute; padding: 3px; box-sizing: border-box; border: 0; background: none; cursor: pointer; transition: transform .28s cubic-bezier(.3,1.3,.5,1), opacity .25s; -webkit-tap-highlight-color: transparent; }
+.t .f { width: 100%; height: 100%; display: grid; place-items: center; position: relative; }
+.t svg { width: 100%; height: 100%; display: block; }
+.t.word .f, .t.piece .f, .t.chip .f { border-radius: 12px; background: #fff; color: var(--en); box-shadow: inset 0 -4px 0 #c9d5f2, 0 0 0 2px #c9d5f2; font: 800 15px/1.1 var(--display); text-align: center; padding: 3px 5px; box-sizing: border-box; }
+.t.piece .f { font-size: 13px; }
+.t.piece.reply .f { background: #f1fbea; color: #1f6b2c; box-shadow: inset 0 -4px 0 #c8e8b8, 0 0 0 2px #c8e8b8; }
+.t.piece.merged .f { background: linear-gradient(#fffbe8, #fff3c4); box-shadow: inset 0 -4px 0 #f0d98a, 0 0 0 2px var(--gold), 0 0 12px rgba(246,196,63,.5); color: var(--ink); }
+.t.sel .f { box-shadow: inset 0 -4px 0 #c9d5f2, 0 0 0 3px var(--gold), 0 6px 14px rgba(31,63,143,.35); transform: translateY(-2px) scale(1.04); }
+.t.chain .f { background: linear-gradient(#fff6cc, #ffe27a); box-shadow: inset 0 -4px 0 #e0b23a, 0 0 0 2px #c8930f, 0 0 14px rgba(246,196,63,.7); color: var(--ink); }
+.t.shake .f { animation: shake .36s ease; }
+@keyframes shake { 20%,60% { transform: translateX(-5px) rotate(-3deg); } 40%,80% { transform: translateX(5px) rotate(3deg); } }
+.t.pop { animation: pop .3s ease-in forwards; }
+@keyframes pop { 30% { transform: scale(1.2); } to { transform: scale(.2); opacity: 0; } }
+.t.drop .f { animation: drop .35s cubic-bezier(.3,1.4,.5,1); }
+@keyframes drop { from { transform: translateY(-40px); opacity: 0; } }
+.t.glow .f { animation: glow 1s ease-in-out infinite; }
+@keyframes glow { 50% { filter: drop-shadow(0 0 8px #ffd54a) brightness(1.08); transform: scale(1.06); } }
+.pips { position: absolute; top: 3px; right: 6px; display: flex; gap: 2px; }
+.pips i { width: 5px; height: 5px; border-radius: 50%; background: #e2d3a8; }
+.pips i.on { background: var(--go); }
+.spark { position: absolute; width: 9px; height: 9px; border-radius: 50%; pointer-events: none; z-index: 6; background: radial-gradient(circle, #fff 0 30%, var(--c) 60%, transparent 70%); animation: spark .6s ease-out forwards; }
+@keyframes spark { to { transform: translate(var(--dx), var(--dy)) scale(.3); opacity: 0; } }
+.reward { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); z-index: 8; pointer-events: none; background: var(--ink); color: #fff; border-radius: 16px; padding: 10px 14px; text-align: center; box-shadow: 0 0 0 3px var(--gold), 0 10px 30px rgba(0,0,0,.4); animation: rewardIn .4s cubic-bezier(.3,1.6,.5,1); max-width: 86%; }
+.reward b { display: block; font: 800 17px/1.2 var(--display); color: var(--gold); }
+.reward span { font: 700 13px/1.35 var(--body); }
+@keyframes rewardIn { from { transform: translate(-50%, -50%) scale(.4); opacity: 0; } }
+.meter { height: 12px; border-radius: 99px; background: var(--night-2); overflow: hidden; box-shadow: inset 0 0 0 2px #2c3a6b; }
+.meter i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ffe27a, var(--gold), #ff9a4a); transition: width .35s ease; border-radius: 99px; }
+.meter.full i { animation: meterFull .6s ease-in-out infinite; }
+@keyframes meterFull { 50% { filter: brightness(1.4); } }
+.card { position: absolute; inset: 0; z-index: 10; display: grid; place-items: center; background: rgba(12,18,40,.72); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.card-in { width: 88%; background: var(--cream); color: var(--ink); border-radius: 22px; padding: 14px; box-shadow: 0 0 0 4px var(--ink), 0 0 0 7px var(--gold), 0 20px 40px rgba(0,0,0,.45); display: flex; flex-direction: column; gap: 10px; animation: rewardIn .45s cubic-bezier(.3,1.6,.5,1); position: relative; }
+.card-in .eyebrow { align-self: flex-start; font: 900 10px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: #fff; background: var(--ink); padding: 6px 9px; border-radius: 8px; }
+.card-in .q { font: 800 17px/1.25 var(--display); }
+.card-in .q.tr { color: var(--tr); }
+.card-in .qs { font: 700 12px/1.3 var(--body); color: var(--muted); }
+.answer-line { min-height: 40px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 2px #e2d3a8; padding: 6px; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.answer-line span { font: 800 15px/1 var(--display); color: var(--en); background: #e9f0ff; border-radius: 8px; padding: 6px 8px; animation: rewardIn .3s ease; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chips button, .replies button { border: 0; cursor: pointer; font: 800 15px/1.1 var(--display); color: var(--en); background: #fff; border-radius: 11px; padding: 9px 11px; box-shadow: inset 0 -3px 0 #c9d5f2, 0 0 0 2px #c9d5f2; }
+.chips button:disabled { opacity: .25; cursor: default; }
+.replies { display: flex; flex-direction: column; gap: 7px; }
+.replies button { text-align: left; color: #1f6b2c; background: #f1fbea; box-shadow: inset 0 -3px 0 #c8e8b8, 0 0 0 2px #c8e8b8; font-size: 14.5px; }
+.chips button.shake, .replies button.shake { animation: shake .36s ease; }
+.replies button.right { background: #d9f5cd; box-shadow: 0 0 0 3px var(--go); }
+footer { margin-top: 30px; padding-top: 18px; border-top: 2px solid #2c3a6b; color: var(--text-dim); font: 700 15px/1.5 var(--body); max-width: 70ch; }
+footer b { color: var(--text); }
+@media (prefers-reduced-motion: reduce) { .t, .t .f, .spark, .reward, .card-in, .t.glow .f, .meter.full i { animation: none !important; transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Stage 2 and 3: three directions</h1>
+    <p>Three small playable mock-ups, using real sentences from Grade 6, Unit 3. Each one has a Stage 2 (build sentences) and a Stage 3 (questions, replies and sentence halves) version. They are simplified: no rescue scene, no hazards, and new shields simply drop in.</p>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-a" aria-selected="true" aria-controls="panel-a"><small>Direction A</small>Chain</button>
+    <button class="tab" role="tab" id="tab-b" aria-selected="false" aria-controls="panel-b"><small>Direction B</small>Merge</button>
+    <button class="tab" role="tab" id="tab-c" aria-selected="false" aria-controls="panel-c"><small>Direction C</small>Power card</button>
+  </div>
+
+  <section class="panel" id="panel-a" role="tabpanel" aria-labelledby="tab-a">
+    <div class="phone" id="demo-a"></div>
+    <div class="notes">
+      <h2>Chain: trace the sentence</h2>
+      <p class="pitch">Every tile is one word. Trace the sentence through touching tiles, in order (tap each word, or drag your finger). The finished chain explodes and blasts the shields around it.</p>
+      <dl>
+        <div><dt>Stage 2</dt><dd>The Turkish sentence is shown. Trace the English sentence, word by word. Trap words (<i>have</i> instead of <i>has</i>) sit next to the path.</dd></div>
+        <div><dt>Stage 3</dt><dd>A question is shown. Trace the reply through the board.</dd></div>
+        <div><dt>Why it feels like a game</dt><dd>You hunt for the path like a word search, and long sentences make big chain explosions. The sentence and the board are the same thing.</dd></div>
+        <div><dt>Learning task</dt><dd>Word order at the level of single words, which is harder and more precise than 3 big blocks.</dd></div>
+        <div><dt>Trade-off</dt><dd>Works best for sentences up to about 7 words. Longer sentences would need two short chains.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-b" role="tabpanel" aria-labelledby="tab-b" hidden>
+    <div class="phone" id="demo-b"></div>
+    <div class="notes">
+      <h2>Merge: join the pieces</h2>
+      <p class="pitch">Pieces of several sentences are mixed on the board, with no target given. Tap a piece, then the piece that continues it. They merge into one growing tile. A finished sentence bursts and shows its Turkish meaning as the reward.</p>
+      <dl>
+        <div><dt>Stage 2</dt><dd>Sentence blocks from three sentences at once. Students work out which pieces belong together and in what order.</dd></div>
+        <div><dt>Stage 3</dt><dd>Questions merge with their replies into a little conversation. Sentence starts merge with their endings.</dd></div>
+        <div><dt>Why it feels like a game</dt><dd>It is a sorting puzzle: merging tiles feels tactile, and each sentence grows on the board until it pops.</dd></div>
+        <div><dt>Learning task</dt><dd>Building meaning without leaning on the Turkish first. The Turkish comes as the reward, which checks understanding.</dd></div>
+        <div><dt>Trade-off</dt><dd>Harder for weaker students. Relaxed could show a Turkish hint on request.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-c" role="tabpanel" aria-labelledby="tab-c" hidden>
+    <div class="phone" id="demo-c"></div>
+    <div class="notes">
+      <h2>Power card: the sentence is the big move</h2>
+      <p class="pitch">The board plays like Stage 1. Blasting shields fills a power meter. When it is full, a quick sentence card pops up, and answering it fires a huge power across the board.</p>
+      <dl>
+        <div><dt>Stage 2</dt><dd>The card shows the Turkish sentence and scrambled single words. Tap them in order.</dd></div>
+        <div><dt>Stage 3</dt><dd>The card shows a question. Pick the best reply out of three.</dd></div>
+        <div><dt>Why it feels like a game</dt><dd>The board stays fast, and every sentence is a big payoff moment, like a boss move.</dd></div>
+        <div><dt>Learning task</dt><dd>Focused and clear: one sentence at a time, on a clean card with large text.</dd></div>
+        <div><dt>Trade-off</dt><dd>The sentence sits on top of the board, not inside it. A stage would have fewer sentence tasks (about 10–12).</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <footer>
+    <b>Tell me which direction you like</b>, or which parts to combine. For example, Chain for Stage 2 and Merge for Stage 3. The chosen direction then gets the full game around it: the rescue scene, hazards, coins, powers, voice and the 9-minute arena.
+  </footer>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const rnd = (n) => Math.floor(Math.random() * n);
+  const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const COLORS = ['fire', 'water', 'leaf'];
+  const SHIELD = 'M50 5C62 11 76 14 90 14V48C90 72 73 88 50 96C27 88 10 72 10 48V14C24 14 38 11 50 5Z';
+  const GLYPH = {
+    fire: '<path d="M50 24C57 37 67 42 67 57C67 67 59 75 50 75C41 75 33 67 33 57C33 48 39 44 42 38C43 46 46 50 50 50C47 41 46 33 50 24Z" fill="#fff"/>',
+    water: '<path d="M50 24C58 38 67 47 67 58C67 68 59 75 50 75C41 75 33 68 33 58C33 47 42 38 50 24Z" fill="#fff"/>',
+    leaf: '<path d="M31 71C31 46 46 31 71 29C71 54 56 70 31 71Z" fill="#fff"/><path d="M35 67L60 40" stroke="#5fae55" stroke-width="4" stroke-linecap="round"/>'
+  };
+  const shieldSvg = (c) => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${SHIELD}" fill="var(--${c}-b)" transform="translate(0 5)" opacity=".6"/><path d="${SHIELD}" fill="var(--${c}-a)"/><polygon points="50,50 90,48 72,80 50,96" fill="#000" opacity=".18"/><polygon points="50,5 10,14 10,48 50,50" fill="#fff" opacity=".22"/>${GLYPH[c]}</svg>`;
+  const SPARK = { fire: '#ff9a4a', water: '#6fd0ff', leaf: '#8fe070', gold: '#ffd94a' };
+
+  /* ---------- Real content from Grade 6, Unit 3 ---------- */
+  const S2 = [
+    { tr: 'Kuzenimin dalgalı saçları var.', en: 'My cousin has got wavy hair.', blocks: ['My cousin', 'has got', 'wavy hair.'], traps: ['have', 'curly'] },
+    { tr: 'Bu kolye kız kardeşime ait.', en: 'This necklace belongs to my sister.', blocks: ['This necklace', 'belongs to', 'my sister.'], traps: ['belong', 'bracelet'] },
+    { tr: 'İlgili bir arkadaş başkalarına yardım eder.', en: 'A caring friend helps other people.', blocks: ['A caring friend', 'helps', 'other people.'], traps: ['help', 'person'] },
+    { tr: 'Elif çok sabırlı.', en: 'Elif is very patient.', blocks: ['Elif', 'is', 'very patient.'], traps: ['am', 'lazy'] }
+  ];
+  const S3 = [
+    { q: 'Where do you keep money and cards?', qTr: 'Paranı ve kartlarını nerede saklarsın?', a: 'I keep them in a wallet.', traps: ['purse', 'keeps'] },
+    { q: 'What does a patient person do?', qTr: 'Sabırlı bir kişi ne yapar?', a: 'A patient person waits calmly.', traps: ['wait', 'quickly'] },
+    { q: 'What do you wear on your wrist?', qTr: 'Bileğine ne takarsın?', a: 'I wear a bracelet on my wrist.', traps: ['necklace', 'wears'] },
+    { q: 'What is an honest person like?', qTr: 'Dürüst bir insanın kişiliği nasıldır?', a: 'They tell the truth.', traps: ['tells', 'lie'] }
+  ];
+  const HALVES = [
+    { L: 'These trainers…', R: '…are more comfortable.', tr: 'Bu spor ayakkabılar daha rahat.' },
+    { L: 'Zeynep has got…', R: '…a silver bracelet.', tr: 'Zeynep’in gümüş bir bilekliği var.' },
+    { L: 'I like my classmate because…', R: '…she is very caring.', tr: 'Sınıf arkadaşımı seviyorum çünkü çok ilgili.' }
+  ];
+
+  /* ---------- Shared board helpers ---------- */
+  function phoneShell(host, onStage) {
+    host.innerHTML = `
+      <div class="phone-top">
+        <div class="seg" role="group" aria-label="Stage"><button aria-pressed="true" data-s="2">Stage 2</button><button aria-pressed="false" data-s="3">Stage 3</button></div>
+        <button class="restart">Restart</button>
+      </div>
+      <div class="prompt"></div>
+      <div class="meter" hidden><i></i></div>
+      <div class="board"></div>
+      <div class="status" aria-live="polite"></div>`;
+    const ui = { host, prompt: host.querySelector('.prompt'), board: host.querySelector('.board'), status: host.querySelector('.status'), meter: host.querySelector('.meter'), stage: 2 };
+    host.querySelectorAll('.seg button').forEach(b => b.onclick = () => { ui.stage = +b.dataset.s; host.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); onStage(ui.stage); });
+    host.querySelector('.restart').onclick = () => onStage(ui.stage);
+    return ui;
+  }
+  function say(ui, text, kind) { ui.status.className = 'status' + (kind ? ' ' + kind : ''); ui.status.textContent = text; }
+  function makeGrid(ui, cols, rows, cw, ch) {
+    const g = { ui, cols, rows, cw, ch, cells: Array.from({ length: rows }, () => Array(cols).fill(null)) };
+    ui.board.innerHTML = '<svg class="path" aria-hidden="true"></svg>';
+    ui.board.style.width = cols * cw + 'px'; ui.board.style.height = rows * ch + 'px';
+    return g;
+  }
+  function addTile(g, r, c, t) {
+    const el = document.createElement('button');
+    el.className = 't ' + (t.cls || '');
+    el.style.width = g.cw + 'px'; el.style.height = g.ch + 'px';
+    el.style.left = c * g.cw + 'px'; el.style.top = r * g.ch + 'px';
+    el.innerHTML = `<div class="f">${t.html}</div>`;
+    if (t.label) el.setAttribute('aria-label', t.label);
+    Object.assign(t, { el, r, c });
+    g.cells[r][c] = t;
+    g.ui.board.appendChild(el);
+    return t;
+  }
+  function shieldTile(g, r, c, drop) {
+    const color = COLORS[rnd(COLORS.length)];
+    const t = addTile(g, r, c, { kind: 'gem', color, html: shieldSvg(color), cls: 'gem' + (drop ? ' drop' : ''), label: color + ' shield' });
+    return t;
+  }
+  function sparks(g, t, color, n) {
+    const x = (t.c + 0.5) * g.cw, y = (t.r + 0.5) * g.ch;
+    for (let i = 0; i < (n || 8); i++) {
+      const s = document.createElement('span'); s.className = 'spark';
+      const a = Math.random() * 6.28, d = 20 + Math.random() * 30;
+      s.style.left = x + 'px'; s.style.top = y + 'px'; s.style.setProperty('--c', color);
+      s.style.setProperty('--dx', Math.cos(a) * d + 'px'); s.style.setProperty('--dy', Math.sin(a) * d + 'px');
+      g.ui.board.appendChild(s); setTimeout(() => s.remove(), 650);
+    }
+  }
+  // Clear tiles and drop fresh shields into their places.
+  function clearTiles(g, tiles, color) {
+    tiles.forEach(t => { sparks(g, t, SPARK[t.color] || color || SPARK.gold); t.el.classList.add('pop'); g.cells[t.r][t.c] = null; setTimeout(() => t.el.remove(), 300); });
+    setTimeout(() => tiles.forEach(t => { if (!g.cells[t.r][t.c]) shieldTile(g, t.r, t.c, true); }), 320);
+  }
+  function neighbours(g, t, diag) {
+    const out = [];
+    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+      if (!dr && !dc) continue; if (!diag && dr && dc) continue;
+      const r = t.r + dr, c = t.c + dc;
+      if (r >= 0 && r < g.rows && c >= 0 && c < g.cols && g.cells[r][c]) out.push(g.cells[r][c]);
+    }
+    return out;
+  }
+  function blastGroup(g, t) {
+    const group = [t], seen = new Set([t]);
+    for (let i = 0; i < group.length; i++) for (const n of neighbours(g, group[i], false)) if (n.kind === 'gem' && n.color === t.color && !seen.has(n)) { seen.add(n); group.push(n); }
+    if (group.length < 2) { t.el.classList.remove('shake'); void t.el.offsetWidth; t.el.classList.add('shake'); return 0; }
+    clearTiles(g, group);
+    return group.length;
+  }
+  function reward(ui, title, text) {
+    const r = document.createElement('div'); r.className = 'reward';
+    r.innerHTML = '<b></b><span></span>'; r.querySelector('b').textContent = title; r.querySelector('span').textContent = text;
+    ui.board.appendChild(r); setTimeout(() => r.remove(), 1700);
+  }
+  const words = (s) => s.replace(/[.?!]$/, '').split(' ');
+  // Tile size that fits the phone frame at any screen width.
+  const cellFit = (cols, max) => Math.min(max, Math.floor((Math.min(360, document.querySelector('.wrap').clientWidth - 32) - 24) / cols));
+
+  /* =================== A · Chain =================== */
+  (function chainDemo() {
+    const host = document.getElementById('demo-a');
+    let ui, g, chain, item, idx = 0, words_, dragging = false;
+    const COLS = 5, ROWS = 6; let CELL = 66;
+    ui = phoneShell(host, start);
+    function pathCells(n) {
+      // A random self-avoiding path through touching cells (sides or corners).
+      for (let tries = 0; tries < 200; tries++) {
+        const path = [[rnd(ROWS), rnd(COLS)]], used = new Set([path[0].join()]);
+        let ok = true;
+        while (path.length < n) {
+          const [r, c] = path[path.length - 1];
+          const opts = [];
+          for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const R = r + dr, C = c + dc; if ((dr || dc) && R >= 0 && R < ROWS && C >= 0 && C < COLS && !used.has(R + ',' + C)) opts.push([R, C]); }
+          if (!opts.length) { ok = false; break; }
+          const nx = opts[rnd(opts.length)]; path.push(nx); used.add(nx.join());
+        }
+        if (ok) return path;
+      }
+    }
+    function start(stage) {
+      const list = stage === 2 ? S2 : S3;
+      item = list[idx++ % list.length];
+      const sentence = stage === 2 ? item.en : item.a;
+      words_ = words(sentence); CELL = cellFit(COLS, 66);
+      ui.prompt.innerHTML = stage === 2
+        ? `<div class="p-main tr"><span class="tag">TR</span></div><div class="p-sub">Trace the English sentence through touching tiles.</div>`
+        : `<div class="p-main"><span class="tag q">Q</span></div><div class="p-sub"></div>`;
+      ui.prompt.querySelector('.p-main').append(stage === 2 ? item.tr : item.q);
+      if (stage === 3) ui.prompt.querySelector('.p-sub').textContent = item.qTr + ' · Trace the reply.';
+      g = makeGrid(ui, COLS, ROWS, CELL, CELL);
+      const path = pathCells(words_.length);
+      path.forEach(([r, c], i) => addTile(g, r, c, { kind: 'word', w: words_[i], i, html: '', cls: 'word', label: words_[i] }).el.querySelector('.f').textContent = words_[i]);
+      // Trap words sit right next to the path.
+      for (const trap of item.traps) {
+        const near = shuffle(path.slice()).flatMap(([r, c]) => [[r + 1, c], [r - 1, c], [r, c + 1], [r, c - 1], [r + 1, c + 1], [r - 1, c - 1]]).find(([r, c]) => r >= 0 && r < ROWS && c >= 0 && c < COLS && !g.cells[r][c]);
+        if (near) addTile(g, near[0], near[1], { kind: 'word', w: trap, i: -1, html: '', cls: 'word', label: trap }).el.querySelector('.f').textContent = trap;
+      }
+      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (!g.cells[r][c]) shieldTile(g, r, c);
+      chain = [];
+      wire();
+      say(ui, `Start with the first word. ${words_.length} words to trace.`);
+      drawPath();
+    }
+    function drawPath() {
+      const svg = ui.board.querySelector('svg.path');
+      if (!chain.length) { svg.innerHTML = ''; return; }
+      const pts = chain.map(t => `${(t.c + 0.5) * CELL},${(t.r + 0.5) * CELL}`).join(' ');
+      svg.innerHTML = `<polyline points="${pts}" fill="none" stroke="#ffb000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><polyline points="${pts}" fill="none" stroke="#fff6c8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }
+    function resetChain(msg) {
+      chain.forEach(t => t.el.classList.remove('chain'));
+      chain = []; drawPath();
+      if (msg) say(ui, msg, 'miss');
+    }
+    function touch(t) {
+      if (!t) return;
+      if (t.kind === 'gem') { if (!chain.length && !dragging) blastGroup(g, t); return; }
+      if (chain.includes(t)) {
+        // Step back: tapping the previous tile undoes the last word.
+        if (chain.length >= 2 && chain[chain.length - 2] === t) { const last = chain.pop(); last.el.classList.remove('chain'); drawPath(); }
+        return;
+      }
+      const last = chain[chain.length - 1];
+      if (last && !(Math.abs(last.r - t.r) <= 1 && Math.abs(last.c - t.c) <= 1)) { t.el.classList.add('shake'); setTimeout(() => t.el.classList.remove('shake'), 400); return; }
+      const want = words_[chain.length];
+      if (t.w !== want) {
+        t.el.classList.add('shake'); setTimeout(() => t.el.classList.remove('shake'), 400);
+        dragging = false;
+        return resetChain(t.i === -1 ? `“${t.w}” is a trap word. Start the chain again.` : `Not the next word. Start again with “${words_[0]}”.`);
+      }
+      chain.push(t); t.el.classList.add('chain'); drawPath();
+      if (chain.length === words_.length) finish();
+      else say(ui, chain.map(x => x.w).join(' ') + ' …', 'ok');
+    }
+    function finish() {
+      dragging = false;
+      const done = chain.slice();
+      const near = new Set();
+      done.forEach(t => neighbours(g, t, false).forEach(n => { if (n.kind === 'gem') near.add(n); }));
+      done.forEach((t, i) => setTimeout(() => { sparks(g, t, SPARK.gold, 10); }, i * 80));
+      setTimeout(() => {
+        clearTiles(g, done, SPARK.gold); clearTiles(g, [...near]);
+        chain = []; drawPath();
+        reward(ui, `Chain of ${done.length}! +${near.size} shields`, ui.stage === 2 ? item.en : item.a);
+        say(ui, ui.stage === 2 ? `✓ ${item.en}` : `✓ ${item.a}`, 'ok');
+        setTimeout(() => start(ui.stage), 1900);
+      }, done.length * 80 + 120);
+    }
+    function wire() {
+      const tileAt = (x, y) => { const el = document.elementFromPoint(x, y); const b = el && el.closest('.t'); if (!b || !ui.board.contains(b)) return null; for (const row of g.cells) for (const t of row) if (t && t.el === b) return t; return null; };
+      ui.board.onpointerdown = (e) => { const t = tileAt(e.clientX, e.clientY); if (!t) return; dragging = t.kind === 'word'; touch(t); };
+      ui.board.onpointermove = (e) => { if (!dragging) return; const t = tileAt(e.clientX, e.clientY); if (t && t.kind === 'word' && t !== chain[chain.length - 1]) touch(t); };
+      window.addEventListener('pointerup', () => { dragging = false; });
+    }
+    start(2);
+  })();
+
+  /* =================== B · Merge =================== */
+  (function mergeDemo() {
+    const host = document.getElementById('demo-b');
+    const COLS = 3, ROWS = 5, CH = 64; let CW = 112;
+    let ui, g, sel = null, left = 0;
+    ui = phoneShell(host, start);
+    function pieceHtml(t) {
+      const total = t.parts.length;
+      const pips = total > 2 ? `<span class="pips">${t.parts.map((_, i) => `<i class="${i >= t.from && i <= t.to ? 'on' : ''}"></i>`).join('')}</span>` : '';
+      return `${pips}<span></span>`;
+    }
+    function paint(t) {
+      t.el.className = 't piece' + (t.to > t.from ? ' merged' : '') + (t.reply ? ' reply' : '');
+      t.el.querySelector('.f').innerHTML = pieceHtml(t);
+      t.el.querySelector('.f span:last-child').textContent = t.parts.slice(t.from, t.to + 1).join(' ').replace(/…\s*…/g, ' ');
+    }
+    function start(stage) {
+      sel = null; CW = cellFit(COLS, 112);
+      g = makeGrid(ui, COLS, ROWS, CW, CH);
+      const items = stage === 2
+        ? shuffle(S2.slice()).slice(0, 3).map(s => ({ parts: s.blocks, tr: s.tr }))
+        : [...shuffle(S3.slice()).slice(0, 2).map(s => ({ parts: [s.q, s.a], tr: s.qTr, qa: true })), ...shuffle(HALVES.slice()).slice(0, 2).map(h => ({ parts: [h.L, h.R], tr: h.tr }))];
+      const pieces = [];
+      items.forEach((it, k) => it.parts.forEach((p, i) => pieces.push({ kind: 'piece', item: it, k, parts: it.parts, from: i, to: i, reply: it.qa && i === 1 })));
+      const cells = shuffle([...Array(COLS * ROWS).keys()]);
+      pieces.forEach((p, i) => { const n = cells[i]; addTile(g, Math.floor(n / COLS), n % COLS, Object.assign(p, { html: '', cls: 'piece' })); paint(p); });
+      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (!g.cells[r][c]) shieldTile(g, r, c);
+      left = items.length;
+      ui.prompt.innerHTML = stage === 2
+        ? `<div class="p-main">Three sentences are mixed up.</div><div class="p-sub">Tap a piece, then the piece that comes next. Finished sentences pop.</div>`
+        : `<div class="p-main">Questions, replies and sentence halves are mixed up.</div><div class="p-sub">Tap a piece, then the piece that goes with it.</div>`;
+      say(ui, `${left} to build. Shields blast like in Stage 1.`);
+      ui.board.onclick = (e) => { const b = e.target.closest('.t'); if (!b) return; for (const row of g.cells) for (const t of row) if (t && t.el === b) return tap(t); };
+    }
+    function tap(t) {
+      if (t.kind === 'gem') { if (sel) { sel.el.classList.remove('sel'); sel = null; } blastGroup(g, t); return; }
+      if (!sel) { sel = t; t.el.classList.add('sel'); return; }
+      if (sel === t) { t.el.classList.remove('sel'); sel = null; return; }
+      const a = sel, b = t;
+      a.el.classList.remove('sel'); sel = null;
+      // b continues a, or a continues b.
+      let head = null, tail = null;
+      if (a.item === b.item && b.from === a.to + 1) { head = a; tail = b; }
+      else if (a.item === b.item && a.from === b.to + 1) { head = b; tail = a; }
+      if (!head) {
+        [a, b].forEach(x => { x.el.classList.remove('shake'); void x.el.offsetWidth; x.el.classList.add('shake'); });
+        return say(ui, 'Those two pieces do not join. Read them together: does it make sense?', 'miss');
+      }
+      // The tail flies into the head and they merge.
+      tail.el.style.transform = `translate(${(head.c - tail.c) * CW}px, ${(head.r - tail.r) * CH}px) scale(.6)`;
+      tail.el.style.opacity = '0';
+      g.cells[tail.r][tail.c] = null;
+      setTimeout(() => { tail.el.remove(); shieldTile(g, tail.r, tail.c, true); }, 300);
+      head.to = tail.to; paint(head); sparks(g, head, SPARK.gold, 8);
+      if (head.from === 0 && head.to === head.parts.length - 1) {
+        setTimeout(() => {
+          const near = neighbours(g, head, false).filter(n => n.kind === 'gem');
+          clearTiles(g, [head, ...near], SPARK.gold);
+          left--;
+          reward(ui, head.item.qa ? 'Conversation complete!' : 'Sentence complete!', head.item.tr);
+          say(ui, left ? `✓ ${head.parts.join(' ').replace(/…\s*…/g, ' ')} · ${left} to go` : 'All done! New pieces coming.', 'ok');
+          if (!left) setTimeout(() => start(ui.stage), 1900);
+        }, 450);
+      } else say(ui, `✓ ${head.parts.slice(0, head.to + 1).join(' ')} … keep going`, 'ok');
+    }
+    start(2);
+  })();
+
+  /* =================== C · Power card =================== */
+  (function cardDemo() {
+    const host = document.getElementById('demo-c');
+    const COLS = 5, ROWS = 6, NEED = 12; let CELL = 66;
+    let ui, g, power = 0, idx = 0, cardOpen = false;
+    ui = phoneShell(host, start);
+    function start(stage) {
+      power = 0; cardOpen = false; ui.meter.hidden = false; setMeter(); CELL = cellFit(COLS, 66);
+      const old = ui.host.querySelector('.card'); if (old) old.remove();
+      g = makeGrid(ui, COLS, ROWS, CELL, CELL);
+      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) shieldTile(g, r, c);
+      ui.prompt.innerHTML = `<div class="p-main">Blast shields to fill the power meter.</div><div class="p-sub">When it is full, a ${stage === 2 ? 'sentence' : 'question'} card opens. Answer it to fire a huge power.</div>`;
+      say(ui, 'Tap 2 or more touching shields of one colour.');
+      ui.board.onclick = (e) => {
+        if (cardOpen) return;
+        const b = e.target.closest('.t'); if (!b) return;
+        for (const row of g.cells) for (const t of row) if (t && t.el === b) {
+          const n = blastGroup(g, t);
+          if (n) { power = Math.min(NEED, power + n); setMeter(); say(ui, `+${n} power`, 'ok'); if (power >= NEED) setTimeout(openCard, 450); }
+          return;
+        }
+      };
+    }
+    function setMeter() { ui.meter.querySelector('i').style.width = (100 * power / NEED) + '%'; ui.meter.classList.toggle('full', power >= NEED); }
+    function openCard() {
+      cardOpen = true;
+      const card = document.createElement('div'); card.className = 'card';
+      const stage = ui.stage;
+      if (stage === 2) {
+        const s = S2[idx++ % S2.length], ws = words(s.en);
+        card.innerHTML = `<div class="card-in" role="dialog" aria-label="Sentence card"><span class="eyebrow">Sentence power</span><div class="q tr"></div><div class="qs">Tap the words in order.</div><div class="answer-line"></div><div class="chips"></div></div>`;
+        card.querySelector('.q').textContent = s.tr;
+        const line = card.querySelector('.answer-line'), chips = card.querySelector('.chips');
+        let n = 0, misses = 0;
+        shuffle(ws.map((w, i) => ({ w, i }))).forEach(({ w, i }) => {
+          const b = document.createElement('button'); b.textContent = w;
+          b.onclick = () => {
+            if (ws[n] === w) { const sp = document.createElement('span'); sp.textContent = w; line.appendChild(sp); b.disabled = true; n++; if (n === ws.length) done(misses === 0, s.en); }
+            else { misses++; b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); }
+          };
+          chips.appendChild(b);
+        });
+      } else {
+        const it = S3[idx++ % S3.length];
+        const wrong = shuffle(S3.filter(x => x !== it).map(x => x.a)).slice(0, 2);
+        card.innerHTML = `<div class="card-in" role="dialog" aria-label="Question card"><span class="eyebrow">Question power</span><div class="q"></div><div class="qs"></div><div class="replies"></div></div>`;
+        card.querySelector('.q').textContent = it.q; card.querySelector('.qs').textContent = it.qTr + ' · Pick the best reply.';
+        let misses = 0;
+        shuffle([it.a, ...wrong]).forEach(r => {
+          const b = document.createElement('button'); b.textContent = r;
+          b.onclick = () => { if (r === it.a) { b.classList.add('right'); setTimeout(() => done(misses === 0, it.a), 350); } else { misses++; b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); } };
+          card.querySelector('.replies').appendChild(b);
+        });
+      }
+      ui.host.appendChild(card);
+    }
+    function done(first, text) {
+      const card = ui.host.querySelector('.card'); if (card) card.remove();
+      cardOpen = false; power = 0; setMeter();
+      // First try: every shield of the most common colour explodes. Otherwise: one row.
+      const all = g.cells.flat().filter(Boolean);
+      let targets;
+      if (first) {
+        const count = {}; all.forEach(t => count[t.color] = (count[t.color] || 0) + 1);
+        const top = Object.keys(count).sort((a, b) => count[b] - count[a])[0];
+        targets = all.filter(t => t.color === top);
+      } else targets = g.cells[rnd(ROWS)].filter(Boolean);
+      targets.forEach((t, i) => setTimeout(() => sparks(g, t, SPARK[t.color], 10), i * 30));
+      setTimeout(() => clearTiles(g, targets), targets.length * 30 + 100);
+      reward(ui, first ? `Rainbow power! ${targets.length} shields` : `Row blast: ${targets.length} shields`, text);
+      say(ui, first ? '✓ First try: rainbow power.' : '✓ Done after a mistake: a smaller row blast.', 'ok');
+    }
+    start(2);
+  })();
+
+  /* ---------- Tabs ---------- */
+  const tabs = [...document.querySelectorAll('.tab')];
+  function show(id) {
+    tabs.forEach(t => { const on = t.id === 'tab-' + id; t.setAttribute('aria-selected', String(on)); document.getElementById(t.getAttribute('aria-controls')).hidden = !on; });
+  }
+  tabs.forEach(t => t.onclick = () => { const id = t.id.slice(4); show(id); try { history.replaceState(null, '', '#' + id); } catch (e) { /* ignore */ } });
+  const h = (location.hash || '').slice(1);
+  if (['a', 'b', 'c'].includes(h)) show(h);
+})();
+</script>
