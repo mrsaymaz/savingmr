@@ -478,6 +478,15 @@ body.coaching .feedback { opacity: 0 !important; pointer-events: none; }
 .boost .coin { width: 14px; height: 14px; }
 
 /* ---------- Overlays ---------- */
+/* Fair play: no long-press menu (Copy / Look Up / Translate) on game text. */
+#app, .overlay, .feedback { -webkit-touch-callout: none; }
+input, textarea { -webkit-touch-callout: default; user-select: text; -webkit-user-select: text; }
+.fair-canary { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; pointer-events: none; }
+#xlateGuard { z-index: 60; }
+#xlateGuard .panel { text-align: center; align-items: center; }
+#xlateGuard .lock { font-size: 44px; line-height: 1; }
+#xlateGuard p { margin: 0; font: 700 15px/1.4 var(--body); color: var(--ink); }
+#xlateGuard p.tr { opacity: .75; font-weight: 600; }
 .overlay {
   position: fixed; inset: 0; z-index: 20; display: grid; place-items: center;
   background: rgba(12,18,40,.74); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
@@ -1295,6 +1304,15 @@ button.stage-node:disabled { cursor: not-allowed; opacity: .6; }
 
 <div class="who-ov" id="whoOv" hidden><div class="who-panel" id="whoPanel" role="dialog" aria-modal="true" aria-labelledby="whoTitle"></div></div>
 
+<div class="overlay" id="xlateGuard" hidden>
+  <div class="panel" role="alertdialog" aria-labelledby="xlateTitle">
+    <span class="lock" aria-hidden="true">🔒</span>
+    <h1 id="xlateTitle">Turn off translation</h1>
+    <p>Saving Mr. Saymaz is English practice, so it can't be played translated. Choose <b>Show original</b> (Chrome: ⋮ menu · Safari: aA menu) or turn off your translation app, and the game continues.</p>
+    <p class="tr">Bu oyun İngilizce pratiği içindir. Devam etmek için çeviriyi kapat ve <b>Orijinali göster</b>'i seç.</p>
+  </div>
+</div>
+<span class="fair-canary" id="fairCanary" aria-hidden="true">Help Mr. Saymaz escape from the dungeon before the water rises.</span>
 <div class="overlay" id="endOverlay" hidden>
   <div class="panel" role="dialog" aria-labelledby="endTitle">
     <span class="eyebrow" id="endEyebrow">Stage 1 · Words</span>
@@ -4777,6 +4795,29 @@ const FX = (() => {
   const STAGE_DATA = {};
   let cfg = Object.assign({ grade: 5, unit: 'g5u1', pace: 'relaxed', sound: true, voice: true, stage: 1, unlockAll: false }, store.get('wr-cfg', {}));
   let G = null;
+  /* Translation guard. The page asks browsers not to translate it; if a translator does it anyway
+     (an extension, a forced "Translate page", or text replaced by an app), the game is covered by a
+     lock screen until the original English is back, and the words that were on screen then are not
+     first try any more. */
+  const Fair = { translated: false };
+  (() => {
+    const html = document.documentElement, CANARY = 'Help Mr. Saymaz escape from the dungeon before the water rises.';
+    html.setAttribute('translate', 'no'); html.classList.add('notranslate');
+    if (document.body) { document.body.setAttribute('translate', 'no'); document.body.classList.add('notranslate'); }
+    if (!document.querySelector('meta[name="google"][content="notranslate"]')) { const m = document.createElement('meta'); m.name = 'google'; m.content = 'notranslate'; document.head.appendChild(m); }
+    const lang0 = html.getAttribute('lang') || '';
+    function check() {
+      const canary = document.getElementById('fairCanary');
+      const now = /\btranslated-(ltr|rtl)\b/.test(html.className) || (html.getAttribute('lang') || '') !== lang0
+        || !!document.querySelector('#app font, .overlay font, #feedback font') || (canary && canary.textContent.trim() !== CANARY);
+      if (now === Fair.translated) return;
+      Fair.translated = now; if (now) markOnScreen();
+      const g = document.getElementById('xlateGuard'); if (g) g.hidden = !now;
+    }
+    new MutationObserver(check).observe(html, { attributes: true, attributeFilter: ['class', 'lang'] });
+    setInterval(check, 1500);
+    window.__fair = { check, state: () => ({ ...Fair }) };
+  })();
   let cell = 64;
   Sfx.set(cfg.sound !== false);
   Voice.set(cfg.voice !== false);
@@ -5946,6 +5987,7 @@ const FX = (() => {
 
   /* ---------- A completed learning item: coins, voice, review and the danger push ---------- */
   function completeItem(item, first) {
+    if (first && (Fair.translated || (G.tainted && G.tainted.has(item.id)))) first = false;
     const isReview = !!item.review;
     G.pairs++;
     let gain = 5, note = '+5 coins';
@@ -7230,6 +7272,40 @@ const FX = (() => {
     if (sv.card) setTimeout(() => openCard(sv.card), 900);
     else if (!G.finalSweep) ensureMove();
   }
+  /* ---------- Fair play: no first-try credit for translated or looked-up answers ---------- */
+  // Answers on screen while the player was away from the game for more than a moment (another app,
+  // such as a translator, or a split-screen app in focus) still count as right, but not as first try:
+  // they earn no first-try bonus and do not count toward Ulti points.
+  const awayFrom = { t: 0, ids: null };
+  function onScreenIds() {
+    const ids = new Set();
+    if (G.card && G.card.item) ids.add(G.card.item.id);
+    for (const t of findTiles(x => x.kind === 'text')) if (t.item) ids.add(t.item.id);
+    return ids;
+  }
+  // The page was translated: the words showing are no longer first try.
+  function markOnScreen() {
+    if (!G || G.over) return;
+    G.tainted = G.tainted || new Set(); onScreenIds().forEach(id => G.tainted.add(id));
+  }
+  function leaveGame() {
+    if (awayFrom.t || !G || G.over) return;
+    awayFrom.t = Date.now(); awayFrom.ids = onScreenIds();
+  }
+  function backToGame() {
+    if (!awayFrom.t) return;
+    const gone = Date.now() - awayFrom.t, ids = awayFrom.ids; awayFrom.t = 0; awayFrom.ids = null;
+    if (gone < 2000 || !G || G.over || !ids.size) return;   // a glance at a notification is fine
+    G.tainted = G.tainted || new Set(); ids.forEach(id => G.tainted.add(id));
+    say('Welcome back!', 'Answers that were on screen while you were away still count, but not as first try.', '');
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) leaveGame(); else backToGame(); });
+  window.addEventListener('blur', leaveGame);
+  window.addEventListener('focus', backToGame);
+  // Text can't be copied or sent to a translator from a long-press or right-click menu.
+  const editable = (e) => { const n = e.target && (e.target.nodeType === 1 ? e.target : e.target.parentElement); return !!(n && n.closest && n.closest('input, textarea')); };
+  for (const ev of ['copy', 'cut', 'contextmenu', 'selectstart', 'dragstart']) document.addEventListener(ev, (e) => { if (!editable(e)) e.preventDefault(); }, true);
+
   // Leaving the page (tab hidden, phone locked) saves the last settled state.
   document.addEventListener('visibilitychange', () => { if (document.hidden && G && !G.busy) saveGame(); });
   window.addEventListener('pagehide', () => { if (G && !G.busy) saveGame(); });

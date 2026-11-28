@@ -27,9 +27,10 @@ let src = readFileSync(join(root, 'index.html'), 'utf8');
 src = src.replaceAll('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', 'vendor/three.min.js');
 src = src.replaceAll('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/', 'vendor/ex/');
 const head = `<!doctype html>
-<html lang="en">
+<html lang="en" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141a36">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -45,7 +46,7 @@ const head = `<!doctype html>
 `;
 const cut = src.indexOf('</style>') + '</style>'.length;
 if (cut < 8) { console.error('index.html: no <style> block found.'); process.exit(1); }
-writeFileSync(join(out, 'index.html'), head + src.slice(0, cut) + '\n</head>\n<body>\n' + src.slice(cut) + '\n</body>\n</html>\n');
+writeFileSync(join(out, 'index.html'), head + src.slice(0, cut) + '\n</head>\n<body translate="no" class="notranslate">\n' + src.slice(cut) + '\n</body>\n</html>\n');
 
 writeFileSync(join(out, 'manifest.webmanifest'), JSON.stringify({
   name: 'Saving Mr. Saymaz', short_name: 'Mr. Saymaz', description: 'Match-3 English practice: save Mr. Saymaz!',
