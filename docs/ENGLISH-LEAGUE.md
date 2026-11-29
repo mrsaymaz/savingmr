@@ -24,12 +24,14 @@ The game's four element teams are the League's houses:
 ## Which wins are claimed
 
 - **A stage won** (Mr. Saymaz rescued):
-  - **Relaxed: at least 60%** of the stage's words or cards right the first time.
-  - **Challenge: 2 or more stars**, which means at least 70% right the first time.
+  - **Relaxed: at least 55%** of the stage's words or cards right the first time.
+  - **Challenge: at least 65%** right the first time.
+  - These are the same in all of Mr. Saymaz's games. Answers looked up elsewhere (the player left the game
+    while the question was on screen, or the page was translated) are not first time.
 - A stage has three parts and is claimed once, after Part 3. A lost part that is tried again keeps
   the stage's ticket, as does a part continued with an extra life. Starting a new stage drops the
   old ticket, and the new stage gets a new one.
-- Below the rule, the results say why in one line, for example "Ulti points need 60% right first
+- Below the rule, the results say why in one line, for example "Ulti points need 55% right first
   time (you got 52%). Try again for your team!".
 - Replays count again; the League's daily limits decide how many.
 

@@ -7588,10 +7588,13 @@ const FX = (() => {
     return { enabled, snapshot, refresh, start, hasTicket, claim, forget, flush, roster, cachedRoster };
   })();
 
-  // Which wins count: Relaxed 60%+ right first time; Challenge 2+ stars (70%+). A lost stage never counts.
+  // Which wins count (the same in all of Mr. Saymaz's games): Relaxed 55%+ right first time, Challenge 65%+.
+  // A lost stage never counts.
+  const ULTI_NEED = { relaxed: 55, challenge: 65 };
+  const ultiNeed = () => ULTI_NEED[cfg.pace === 'challenge' ? 'challenge' : 'relaxed'];
   function ultiWinStatus(won, pct) {
     if (!won || !HOUSE_OF[team]) return 'none';
-    return (cfg.pace === 'challenge' ? pct >= 70 : pct >= 60) ? 'qualified' : 'accuracy';
+    return pct >= ultiNeed() ? 'qualified' : 'accuracy';
   }
   function ultiMessage(result, grade, houseId) {
     const name = HOUSE_NAME[houseId] || 'your team';
@@ -7637,7 +7640,7 @@ const FX = (() => {
     const status = ultiWinStatus(won, pct);
     if (status !== 'qualified') {
       League.forget(runId);
-      return Promise.resolve({ text: cfg.pace === 'challenge' ? `Ulti points on Challenge need 2 stars: 70% right first time (you got ${pct}%). Try again for your team!` : `Ulti points need 60% right first time (you got ${pct}%). Try again for your team!` });
+      return Promise.resolve({ text: `Ulti points${cfg.pace === 'challenge' ? ' on Challenge' : ''} need ${ultiNeed()}% right first time (you got ${pct}%). Try again for your team!` });
     }
     return League.claim(runId).then(r => ultiMessage(r, r.grade || grade, r.team || house)).then(m => { refreshTeamUlti(); return m; });
   }
